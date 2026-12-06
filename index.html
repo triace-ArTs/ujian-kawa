@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Petualangan Bintang Micaro — Kuis Aqidah Akhlaq Kelas 3</title>
+  <title>Petualangan Bintang Micaro — Kuis Ujian Kelas 3 SD MICA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-sky: #e8f5ff;
       --bg-gradient: linear-gradient(160deg, #dff2ff 0%, #f5fbff 45%, #fff9e6 100%);
       --primary: #1d7afc;
       --primary-dark: #1058c4;
@@ -28,16 +27,12 @@
       --navy: #14366e;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #dbeafe;
       --card: #ffffff;
       --shadow: 0 12px 32px rgba(20, 54, 110, 0.10);
       --radius: 24px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -53,886 +48,313 @@
       letter-spacing: 0.2px;
     }
 
-    /* Floating background shapes */
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .bg-blob {
-      position: absolute;
-      border-radius: 999px;
-      opacity: 0.45;
-      filter: blur(2px);
-      animation: floatSlow 9s ease-in-out infinite;
-    }
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bg-blob { position: absolute; border-radius: 999px; opacity: 0.45; filter: blur(2px); animation: floatSlow 9s ease-in-out infinite; }
     .bg-blob.b1 { width: 240px; height: 240px; background: #bae6fd; top: -60px; left: -60px; }
     .bg-blob.b2 { width: 200px; height: 200px; background: #fde68a; top: 18%; right: -60px; animation-delay: 2s; }
     .bg-blob.b3 { width: 260px; height: 260px; background: #bbf7d0; bottom: -80px; left: 10%; animation-delay: 4s; }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-16px) scale(1.04); }
-    }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.04); } }
+    @keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.94) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes slideNext { 0% { opacity: 0; transform: translateX(24px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes slidePrev { 0% { opacity: 0; transform: translateX(-24px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 
-    @keyframes bounceSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
 
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    .app-shell { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; padding: 14px 14px 42px; }
 
-    @keyframes slideNext {
-      0% { opacity: 0; transform: translateX(24px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes slidePrev {
-      0% { opacity: 0; transform: translateX(-24px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px 14px 42px;
-    }
-
-    /* Top Header */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border: 2px solid #ffffff;
-      box-shadow: 0 8px 24px rgba(20, 54, 110, 0.08);
-      border-radius: 20px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+      border: 2px solid #ffffff; box-shadow: 0 8px 24px rgba(20, 54, 110, 0.08);
+      border-radius: 20px; padding: 10px 14px; margin-bottom: 16px; flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 42px; height: 42px; border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), #38bdf8);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 22px;
-      box-shadow: 0 4px 0 var(--primary-dark);
-      flex-shrink: 0;
+      display: grid; place-items: center; color: #fff; font-size: 22px;
+      box-shadow: 0 4px 0 var(--primary-dark); flex-shrink: 0;
     }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .brand-title { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Tactile 3D Buttons */
     .btn {
-      appearance: none;
-      border: none;
-      cursor: pointer;
-      font-family: 'Fredoka', 'Nunito', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-      padding: 11px 18px;
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      appearance: none; border: none; cursor: pointer;
+      font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; font-size: 15px;
+      padding: 11px 18px; border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
-      text-decoration: none;
-      user-select: none;
+      text-decoration: none; user-select: none;
     }
-    .btn:active:not(:disabled) {
-      transform: translateY(3px);
-    }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--primary-dark);
-    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
     .btn-primary:hover:not(:disabled) { background: #156be6; }
     .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--primary-dark); }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #422006;
-      box-shadow: 0 4px 0 var(--accent-dark);
-    }
+    .btn-accent { background: var(--accent); color: #422006; box-shadow: 0 4px 0 var(--accent-dark); }
     .btn-accent:hover:not(:disabled) { background: #ffaa00; }
     .btn-accent:active:not(:disabled) { box-shadow: 0 1px 0 var(--accent-dark); }
-
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--green-dark);
-    }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-dark); }
     .btn-green:hover:not(:disabled) { background: #159443; }
     .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--green-dark); }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #fff;
-      box-shadow: 0 4px 0 #5b21b6;
-    }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 4px 0 #5b21b6; }
     .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 #5b21b6; }
-
-    .btn-soft {
-      background: #f1f5f9;
-      color: var(--navy);
-      box-shadow: 0 3px 0 #cbd5e1;
-    }
+    .btn-soft { background: #f1f5f9; color: var(--navy); box-shadow: 0 3px 0 #cbd5e1; }
     .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
     .btn-soft:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1; }
+    .btn-outline { background: #fff; color: var(--navy); border: 2px solid #cbd5e1; box-shadow: 0 3px 0 #cbd5e1; }
+    .btn-sm { padding: 8px 13px; font-size: 13.5px; border-radius: 12px; }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 3px 0 #cbd5e1;
-    }
-
-    .btn-sm {
-      padding: 8px 13px;
-      font-size: 13.5px;
-      border-radius: 12px;
-    }
-
-    /* Cards */
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 2px solid #ffffff;
-      box-shadow: var(--shadow);
-      padding: 22px;
-      animation: popIn 0.35s ease;
+      background: var(--card); border-radius: var(--radius);
+      border: 2px solid #ffffff; box-shadow: var(--shadow);
+      padding: 22px; animation: popIn 0.35s ease;
     }
-
     .hidden { display: none !important; }
 
-    /* Hero / Welcome Screen */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
-      align-items: center;
-    }
-    @media (max-width: 740px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .card { padding: 16px; border-radius: 20px; }
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .card { padding: 16px; border-radius: 20px; } }
 
     .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--accent-soft);
-      color: #92400e;
-      border: 1.5px solid #fde68a;
-      margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 800;
+      background: var(--accent-soft); color: #92400e; border: 1.5px solid #fde68a; margin-bottom: 10px;
     }
-
-    .hero-title {
-      font-size: clamp(24px, 4vw, 32px);
-      color: var(--navy);
-      margin: 0 0 8px;
-      line-height: 1.2;
-    }
-
-    .hero-desc {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.55;
-      font-weight: 600;
-    }
+    .hero-title { font-size: clamp(23px, 4vw, 31px); color: var(--navy); margin: 0 0 8px; line-height: 1.2; }
+    .hero-desc { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.55; font-weight: 600; }
 
     .mascot-stage {
       background: linear-gradient(145deg, #dbeafe, #fef9c3);
-      border-radius: 22px;
-      padding: 18px;
-      text-align: center;
+      border-radius: 22px; padding: 16px; text-align: center;
       border: 2px dashed #93c5fd;
-      position: relative;
     }
-    .mascot-svg {
-      width: 136px;
-      height: 136px;
-      animation: bounceSoft 3s ease-in-out infinite;
-    }
+    .mascot-svg { width: 120px; height: 120px; animation: bounceSoft 3s ease-in-out infinite; }
     .speech-bubble {
-      background: #fff;
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--navy);
-      box-shadow: 0 6px 16px rgba(20, 54, 110, 0.08);
-      margin-top: 8px;
+      background: #fff; border-radius: 16px; padding: 10px 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--navy);
+      box-shadow: 0 6px 16px rgba(20, 54, 110, 0.08); margin-top: 8px;
     }
 
-    /* Form Controls */
-    .form-group {
+    /* Subject Selector Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .form-label {
-      display: block;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .input-box {
-      width: 100%;
-      padding: 12px 15px;
-      font-size: 16px;
-      font-family: inherit;
-      font-weight: 700;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .input-box:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(29, 122, 252, 0.14);
-    }
+    @media (max-width: 560px) { .subject-grid { grid-template-columns: 1fr; } }
 
-    .avatar-picker {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .avatar-chip {
-      cursor: pointer;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 14px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .avatar-chip.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      transform: scale(1.04);
-    }
-
-    .info-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-    @media (max-width: 600px) {
-      .info-strip { grid-template-columns: 1fr; }
-    }
-    .mini-stat {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .mini-stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    /* Schedule Banner */
-    .schedule-box {
-      margin-top: 16px;
-      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
-      border: 2px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 14px 16px;
-    }
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    .schedule-table th, .schedule-table td {
+    .subject-card {
       text-align: left;
-      padding: 7px 8px;
-      border-bottom: 1px solid #dbeafe;
+      cursor: pointer;
+      border: 2.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: all 0.15s ease;
     }
-    .schedule-table th {
-      color: var(--navy);
-      font-weight: 800;
+    .subject-card:hover { border-color: #93c5fd; background: #eff6ff; transform: translateY(-1px); }
+    .subject-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      box-shadow: 0 4px 0 #60a5fa;
     }
-    .schedule-highlight {
-      background: #fef9c3;
-      font-weight: 800;
+    .subject-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+      background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
+    .subject-name { font-family: 'Fredoka', sans-serif; font-size: 15.5px; font-weight: 700; color: var(--navy); }
+    .subject-meta { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    .shuffle-mode-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .mode-pill {
+      cursor: pointer; border: 2px solid #e2e8f0; background: #f8fafc;
+      border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 800;
+      color: var(--muted); font-family: inherit; transition: all 0.15s;
+    }
+    .mode-pill.selected {
+      border-color: var(--purple); background: var(--purple-soft); color: var(--purple);
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-label { display: block; font-weight: 800; font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+    .input-box {
+      width: 100%; padding: 12px 15px; font-size: 15.5px; font-family: inherit; font-weight: 700;
+      border-radius: 14px; border: 2px solid #cbd5e1; background: #f8fafc; color: var(--text);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .input-box:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(29, 122, 252, 0.14); }
+
+    .avatar-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+    .avatar-chip {
+      cursor: pointer; border: 2px solid #e2e8f0; background: #f8fafc;
+      border-radius: 14px; padding: 7px 11px; display: flex; align-items: center; gap: 6px;
+      font-weight: 800; font-size: 13.5px; transition: transform 0.15s, border-color 0.15s;
+    }
+    .avatar-chip.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); transform: scale(1.04); }
+
+    .info-strip { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+    .mini-stat {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px;
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .mini-stat-icon { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+
+    .schedule-box {
+      margin-top: 16px; background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #bfdbfe; border-radius: 18px; padding: 14px 16px;
+    }
+    .schedule-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .schedule-table th, .schedule-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #dbeafe; }
+    .schedule-table th { color: var(--navy); font-weight: 800; }
+    .schedule-highlight { background: #fef9c3; font-weight: 800; }
 
     /* Quiz Stage */
     .quiz-hud {
-      background: #fff;
-      border-radius: 20px;
-      padding: 14px 18px;
-      box-shadow: 0 6px 20px rgba(20, 54, 110, 0.07);
-      margin-bottom: 16px;
+      background: #fff; border-radius: 20px; padding: 14px 18px;
+      box-shadow: 0 6px 20px rgba(20, 54, 110, 0.07); margin-bottom: 16px;
     }
-    .hud-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .student-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 14.5px;
-    }
-    .progress-track {
-      position: relative;
-      height: 16px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #1d7afc, #22c55e);
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .hud-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--muted);
-      margin-top: 6px;
-    }
+    .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .student-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--navy); font-size: 14.5px; }
+    .progress-track { position: relative; height: 16px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #1d7afc, #22c55e); border-radius: 999px; transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hud-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--muted); margin-top: 6px; }
 
-    /* Question Card */
-    .question-card {
-      position: relative;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .question-card { position: relative; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
     .question-card.anim-next { animation: slideNext 0.28s ease; }
     .question-card.anim-prev { animation: slidePrev 0.28s ease; }
 
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .q-tags {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
+    .q-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .q-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
     .tag-num { background: var(--navy); color: #fff; }
     .tag-pg { background: var(--primary-soft); color: var(--primary-dark); }
     .tag-isian { background: var(--purple-soft); color: var(--purple); }
     .tag-bab { background: #f1f5f9; color: #475569; }
 
     .flag-btn {
-      background: #fffbeb;
-      border: 2px solid #fde68a;
-      color: #b45309;
-      border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: transform 0.12s;
+      background: #fffbeb; border: 2px solid #fde68a; color: #b45309;
+      border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
-    .flag-btn.flagged {
-      background: var(--accent);
-      color: #422006;
-      border-color: var(--accent-dark);
-    }
+    .flag-btn.flagged { background: var(--accent); color: #422006; border-color: var(--accent-dark); }
 
-    .q-text {
-      font-size: clamp(18px, 2.8vw, 22px);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.45;
-      margin: 0 0 18px;
-    }
+    .q-text { font-size: clamp(18px, 2.8vw, 22px); font-weight: 800; color: var(--navy); line-height: 1.45; margin: 0 0 18px; white-space: pre-line; }
 
-    /* Options PG */
-    .options-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-    }
+    .options-list { display: grid; grid-template-columns: 1fr; gap: 11px; }
     .option-card {
-      width: 100%;
-      text-align: left;
-      border: 2.5px solid #e2e8f0;
-      background: #f8fafc;
-      border-radius: 18px;
-      padding: 13px 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      box-shadow: 0 3px 0 #e2e8f0;
-      transition: all 0.15s ease;
+      width: 100%; text-align: left; border: 2.5px solid #e2e8f0; background: #f8fafc;
+      border-radius: 18px; padding: 13px 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px;
+      font-family: inherit; font-size: 16px; font-weight: 700; color: var(--text);
+      box-shadow: 0 3px 0 #e2e8f0; transition: all 0.15s ease;
     }
-    .option-card:hover {
-      border-color: #93c5fd;
-      background: #eff6ff;
-      transform: translateY(-1px);
-    }
-    .option-card:active {
-      transform: translateY(2px);
-    }
+    .option-card:hover { border-color: #93c5fd; background: #eff6ff; transform: translateY(-1px); }
+    .option-card:active { transform: translateY(2px); }
     .option-letter {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      display: grid;
-      place-items: center;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: var(--navy);
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 12px; background: #fff; border: 2px solid #cbd5e1;
+      display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; color: var(--navy); flex-shrink: 0;
     }
-    .option-card.selected {
-      border-color: var(--primary);
-      background: #dbeafe;
-      box-shadow: 0 4px 0 #60a5fa;
-    }
-    .option-card.selected .option-letter {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .option-card.correct-state {
-      border-color: var(--green);
-      background: var(--green-soft);
-      box-shadow: 0 4px 0 #86efac;
-    }
-    .option-card.correct-state .option-letter {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-    .option-card.wrong-state {
-      border-color: var(--red);
-      background: var(--red-soft);
-      animation: shake 0.35s ease;
-    }
-    .option-card.wrong-state .option-letter {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
+    .option-card.selected { border-color: var(--primary); background: #dbeafe; box-shadow: 0 4px 0 #60a5fa; }
+    .option-card.selected .option-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .option-card.correct-state { border-color: var(--green); background: var(--green-soft); box-shadow: 0 4px 0 #86efac; }
+    .option-card.correct-state .option-letter { background: var(--green); border-color: var(--green); color: #fff; }
+    .option-card.wrong-state { border-color: var(--red); background: var(--red-soft); animation: shake 0.35s ease; }
+    .option-card.wrong-state .option-letter { background: var(--red); border-color: var(--red); color: #fff; }
 
-    /* Isian Singkat */
-    .isian-wrap {
-      background: #f8fafc;
-      border: 2px dashed #cbd5e1;
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .isian-input {
-      font-size: 18px;
-      padding: 14px 16px;
-      background: #fff;
-      border: 2.5px solid #93c5fd;
-    }
+    .isian-wrap { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 18px; padding: 16px; }
+    .isian-input { font-size: 18px; padding: 14px 16px; background: #fff; border: 2.5px solid #93c5fd; }
     .hint-box {
-      margin-top: 10px;
-      padding: 10px 14px;
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #92400e;
+      margin-top: 10px; padding: 10px 14px; background: #fffbeb;
+      border: 1.5px solid #fde68a; border-radius: 12px; font-size: 14px; font-weight: 700; color: #92400e;
     }
 
-    /* Practice Feedback Box */
-    .practice-feedback {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      font-size: 14.5px;
-      font-weight: 700;
-      animation: popIn 0.25s ease;
-    }
+    .practice-feedback { margin-top: 14px; padding: 14px 16px; border-radius: 16px; font-size: 14.5px; font-weight: 700; animation: popIn 0.25s ease; }
     .practice-feedback.ok { background: var(--green-soft); border: 2px solid #86efac; color: #14532d; }
     .practice-feedback.no { background: var(--red-soft); border: 2px solid #fca5a5; color: #7f1d1d; }
 
-    /* Quiz Navigation Footer */
-    .q-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 2px solid #f1f5f9;
-      flex-wrap: wrap;
-    }
+    .q-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 2px solid #f1f5f9; flex-wrap: wrap; }
 
-    /* Question Map Drawer / Strip */
-    .q-map-card {
-      margin-top: 16px;
-      padding: 16px;
-    }
-    .q-map-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .q-map-card { margin-top: 16px; padding: 16px; }
+    .q-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 10px; }
     .q-dot {
-      height: 40px;
-      border-radius: 12px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--muted);
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.12s;
+      height: 40px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 14px; color: var(--muted);
+      cursor: pointer; position: relative; transition: transform 0.12s;
     }
     .q-dot:hover { transform: scale(1.06); }
-    .q-dot.answered {
-      background: var(--green-soft);
-      border-color: #4ade80;
-      color: #166534;
-    }
-    .q-dot.flagged {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #92400e;
-    }
-    .q-dot.current {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 3px 0 var(--primary-dark);
-    }
-    .q-dot.flagged::after {
-      content: '★';
-      position: absolute;
-      top: -6px;
-      right: -4px;
-      font-size: 11px;
-      color: #d97706;
-    }
+    .q-dot.answered { background: var(--green-soft); border-color: #4ade80; color: #166534; }
+    .q-dot.flagged { background: var(--accent-soft); border-color: var(--accent); color: #92400e; }
+    .q-dot.current { border-color: var(--primary); background: var(--primary); color: #fff; box-shadow: 0 3px 0 var(--primary-dark); }
+    .q-dot.flagged::after { content: '★'; position: absolute; top: -6px; right: -4px; font-size: 11px; color: #d97706; }
 
-    /* Results Page */
+    /* Results */
     .score-hero {
-      text-align: center;
-      padding: 24px 16px;
-      background: linear-gradient(145deg, #eff6ff, #fefce8);
-      border-radius: 22px;
-      border: 2px solid #dbeafe;
-      margin-bottom: 18px;
+      text-align: center; padding: 24px 16px; background: linear-gradient(145deg, #eff6ff, #fefce8);
+      border-radius: 22px; border: 2px solid #dbeafe; margin-bottom: 18px;
     }
     .score-circle {
-      width: 142px;
-      height: 142px;
-      margin: 0 auto 12px;
-      border-radius: 999px;
-      background: #fff;
-      border: 8px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 24px rgba(29, 122, 252, 0.2);
-      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: 142px; height: 142px; margin: 0 auto 12px; border-radius: 999px; background: #fff;
+      border: 8px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(29, 122, 252, 0.2); animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .score-val {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 44px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1;
-    }
-    .score-max {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    .stars-row {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
+    .score-val { font-family: 'Fredoka', sans-serif; font-size: 44px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .score-max { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .stars-row { font-size: 28px; margin-bottom: 6px; }
 
-    .breakdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 640px) {
-      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat-box {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat-num {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .stat-lbl {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 640px) { .breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px; text-align: center; }
+    .stat-num { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+    .stat-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
-    .action-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
+    .action-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
 
-    /* Review List */
-    .filter-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 2px solid #e2e8f0;
-      background: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
-      cursor: pointer;
-      color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; border: 2px solid #e2e8f0; background: #fff;
+      font-weight: 800; font-size: 13.5px; cursor: pointer; color: var(--muted);
     }
-    .tab-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 
-    .review-item {
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 2px solid #e2e8f0;
-      background: #fff;
-    }
+    .review-item { border-radius: 18px; padding: 16px; margin-bottom: 12px; border: 2px solid #e2e8f0; background: #fff; }
     .review-item.is-correct { border-left: 7px solid var(--green); }
     .review-item.is-wrong { border-left: 7px solid var(--red); background: #fffafa; }
 
-    .ans-compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 10px 0;
-    }
-    @media (max-width: 580px) {
-      .ans-compare { grid-template-columns: 1fr; }
-    }
-    .ans-pill {
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
+    .ans-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    @media (max-width: 580px) { .ans-compare { grid-template-columns: 1fr; } }
+    .ans-pill { padding: 9px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 700; }
     .ans-pill.yours-ok { background: var(--green-soft); color: #14532d; }
     .ans-pill.yours-no { background: var(--red-soft); color: #7f1d1d; }
     .ans-pill.key { background: #eff6ff; color: #1e3a8a; }
-
-    .explain-box {
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #334155;
-      font-weight: 600;
-    }
+    .explain-box { background: #f8fafc; border-radius: 12px; padding: 10px 13px; font-size: 13.5px; line-height: 1.5; color: #334155; font-weight: 600; }
 
     /* Parent Portal */
-    .parent-nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-    }
-    .chart-box {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .history-card {
-      background: #fff;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      overflow-x: auto;
-      word-break: break-all;
-    }
+    .parent-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .chart-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 14px; margin-bottom: 16px; }
+    .history-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+    .code-box { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 12px; font-family: ui-monospace, monospace; font-size: 12.5px; overflow-x: auto; word-break: break-all; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-    .modal-card {
-      background: #fff;
-      border-radius: 24px;
-      max-width: 440px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.22);
-      animation: popIn 0.25s ease;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; z-index: 1000; }
+    .modal-card { background: #fff; border-radius: 24px; max-width: 440px; width: 100%; padding: 22px; box-shadow: 0 24px 48px rgba(0,0,0,0.22); animation: popIn 0.25s ease; }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
-      z-index: 2000;
-      animation: popIn 0.2s ease;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      z-index: 2000; animation: popIn 0.2s ease; max-width: 92vw; text-align: center;
     }
   </style>
 </head>
@@ -951,7 +373,7 @@
         <div class="brand-logo">🌟</div>
         <div>
           <div class="brand-title">Petualangan Bintang Micaro</div>
-          <div class="brand-sub">Aqidah Akhlaq Kelas 3 • SD Muhammadiyah 1 Candi</div>
+          <div class="brand-sub">Kuis Ujian Semester Kelas 3 • SD Muhammadiyah 1 Candi</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -961,26 +383,43 @@
       </div>
     </header>
 
-    <!-- VIEW 1: WELCOME / IDENTITAS -->
+    <!-- VIEW 1: WELCOME / IDENTITAS & PILIH MAPEL -->
     <section id="view-home" class="card">
       <div class="hero-grid">
         <div>
-          <div class="badge-pill">📅 Ujian Senin, 7 Desember 2026 • 07.00–09.00 WIB</div>
-          <h1 class="hero-title">Siap Jadi Juara Ujian Aqidah Akhlaq! 🚀</h1>
+          <div class="badge-pill">📅 Ujian Kelas 3: 7–16 Desember 2026 • 4 Mapel Siap Latihan!</div>
+          <h1 class="hero-title">Pilih Pelajaran &amp; Jadi Juara Ujian! 🚀</h1>
           <p class="hero-desc">
-            Ayo kerjakan <strong>25 soal seru</strong> (15 Pilihan Ganda + 10 Isian Singkat) materi
-            <strong>Mengenal Nabi &amp; Rasul</strong> dan <strong>Nabi Ulul Azmi</strong>.
-            Kamu bisa klik-klik santai, maju atau mundur untuk cek ulang jawaban, dan kumpulkan bintangnya!
+            Setiap mulai kuis, soal dipilih dan <strong>diacak otomatis</strong> (15 Pilihan Ganda + 10 Isian Singkat)
+            lengkap dengan pengacakan pilihan A/B/C/D supaya kamu makin paham materi, bukan hafal urutan!
           </p>
 
           <div class="form-group">
-            <label class="form-label" for="input-name">Nama Lengkap Anak</label>
-            <input class="input-box" id="input-name" type="text" placeholder="Contoh: Kawa" autocomplete="name" />
+            <label class="form-label">1. Pilih Mata Pelajaran</label>
+            <div class="subject-grid" id="subject-grid"></div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="input-class">Kelas</label>
-            <input class="input-box" id="input-class" type="text" value="3 SD Muhammadiyah 1 Candi" />
+            <label class="form-label">2. Mode Pengacakan Soal</label>
+            <div class="shuffle-mode-row" id="shuffle-mode-row">
+              <button type="button" class="mode-pill selected" data-order="mixed" onclick="selectOrderMode(this)">
+                🎲 Acak Penuh (Campur PG &amp; Isian)
+              </button>
+              <button type="button" class="mode-pill" data-order="grouped" onclick="selectOrderMode(this)">
+                📋 PG lalu Isian (Tetap Diacak)
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="input-name">Nama Lengkap Anak</label>
+              <input class="input-box" id="input-name" type="text" placeholder="Contoh: Kawa" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-class">Kelas</label>
+              <input class="input-box" id="input-class" type="text" value="3 SD Muhammadiyah 1 Candi" />
+            </div>
           </div>
 
           <div class="form-group">
@@ -994,8 +433,8 @@
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-            <button class="btn btn-primary" style="flex:1; min-width:200px;" onclick="startQuiz('full')">
-              🎮 Mulai Kuis (25 Soal)
+            <button class="btn btn-primary" style="flex:1; min-width:210px;" onclick="startQuiz('full')">
+              🎮 Mulai Kuis Acak (25 Soal)
             </button>
             <button class="btn btn-accent hidden" id="btn-retry-wrong-home" onclick="startQuiz('wrong')">
               🔁 Latih Soal Salah (<span id="wrong-count-home">0</span>)
@@ -1020,30 +459,30 @@
               <text x="80" y="128" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">MICARO</text>
             </svg>
             <div class="speech-bubble" id="mascot-greeting">
-              "Halo Sahabat Micaro! Jangan lupa baca doa dulu sebelum mengerjakan ya!" 🤲✨
+              "Halo Sahabat Micaro! Pilih pelajarannya, lalu baca doa dulu sebelum mulai ya!" 🤲✨
             </div>
           </div>
 
           <div class="info-strip">
             <div class="mini-stat">
-              <div class="mini-stat-icon" style="background:#dbeafe;">📝</div>
+              <div class="mini-stat-icon" style="background:#dbeafe;">🎲</div>
               <div>
-                <div style="font-weight:800; font-size:14px;">15 PG + 10 Isian</div>
-                <div style="font-size:12px; color:var(--muted);">Sesuai buku paket</div>
+                <div style="font-weight:800; font-size:14px;">120 Bank Soal (4 Mapel)</div>
+                <div style="font-size:12px; color:var(--muted);">Acak 25 soal &amp; opsi A–D tiap main</div>
               </div>
             </div>
             <div class="mini-stat">
               <div class="mini-stat-icon" style="background:#fef3c7;">⏪</div>
               <div>
-                <div style="font-weight:800; font-size:14px;">Bisa Revisi</div>
-                <div style="font-size:12px; color:var(--muted);">Klik nomor soal</div>
+                <div style="font-weight:800; font-size:14px;">Navigasi Bebas &amp; Revisi</div>
+                <div style="font-size:12px; color:var(--muted);">Bisa balik cek jawaban sebelumnya</div>
               </div>
             </div>
             <div class="mini-stat">
-              <div class="mini-stat-icon" style="background:#dcfce7;">🎉</div>
+              <div class="mini-stat-icon" style="background:#dcfce7;">☁️</div>
               <div>
-                <div style="font-weight:800; font-size:14px;">Skor &amp; Kunci</div>
-                <div style="font-size:12px; color:var(--muted);">Lengkap dibahas</div>
+                <div style="font-weight:800; font-size:14px;">Pantau Orang Tua Real-Time</div>
+                <div style="font-size:12px; color:var(--muted);">Otomatis simpan ke Google Sheet</div>
               </div>
             </div>
           </div>
@@ -1062,8 +501,8 @@
               <tr><th>Hari / Tanggal</th><th>Waktu</th><th>Mata Pelajaran Kelas 3</th></tr>
             </thead>
             <tbody>
-              <tr class="schedule-highlight"><td>Senin, 7 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. <strong>Aqidah Akhlaq</strong> • 2. Pendidikan Pancasila</td></tr>
-              <tr><td>Selasa, 8 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Ibadah Syariah • 2. Bahasa Indonesia</td></tr>
+              <tr class="schedule-highlight"><td>Senin, 7 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. <strong>Aqidah Akhlaq ✅</strong> • 2. <strong>Pendidikan Pancasila ✅</strong></td></tr>
+              <tr class="schedule-highlight"><td>Selasa, 8 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. <strong>Ibadah Syariah ✅</strong> • 2. <strong>Bahasa Indonesia ✅</strong></td></tr>
               <tr><td>Rabu, 9 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Al-Qur'an Hadits • 2. PJOK</td></tr>
               <tr><td>Kamis, 10 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Tarikh Islam • 2. Seni Budaya</td></tr>
               <tr><td>Jumat, 11 Des 2026</td><td>07.00–08.30 &amp; 09.00–10.00</td><td>1. Bahasa Arab • 2. Bahasa Inggris</td></tr>
@@ -1084,8 +523,9 @@
             <span id="hud-avatar" style="font-size:22px;">🤖</span>
             <span id="hud-student">Kawa • Kelas 3</span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="tag tag-bab" id="hud-mode-badge">Kuis Utama</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-pg" id="hud-subject-badge">Aqidah Akhlaq</span>
+            <span class="tag tag-bab" id="hud-mode-badge">Kuis Acak</span>
             <span class="tag" style="background:#f1f5f9; color:var(--navy);" id="hud-timer">⏱️ 00:00</span>
           </div>
         </div>
@@ -1104,7 +544,7 @@
             <div class="q-tags">
               <span class="tag tag-num" id="q-num-badge">Soal 1 / 25</span>
               <span class="tag tag-pg" id="q-type-badge">Pilihan Ganda</span>
-              <span class="tag tag-bab" id="q-topic-badge">Bab 1: Nabi &amp; Rasul</span>
+              <span class="tag tag-bab" id="q-topic-badge">Materi</span>
             </div>
             <button type="button" class="flag-btn" id="btn-flag" onclick="toggleFlag()">
               ☆ Tandai Ragu
@@ -1113,10 +553,8 @@
 
           <h2 class="q-text" id="q-text">...</h2>
 
-          <!-- PG Container -->
           <div id="pg-container" class="options-list"></div>
 
-          <!-- Isian Container -->
           <div id="isian-container" class="isian-wrap hidden">
             <label class="form-label" for="isian-input">Ketik jawaban singkatmu di sini:</label>
             <input class="input-box isian-input" id="isian-input" type="text" placeholder="Tulis jawabanmu..." autocomplete="off" />
@@ -1125,13 +563,12 @@
                 💡 Bantuan Micaro
               </button>
               <span style="font-size:12.5px; color:var(--muted); font-weight:700;">
-                Tips: Cukup tulis kata intinya saja (contoh: <em>Adam</em> atau <em>Fatanah</em>)
+                Tips: Tulis jawaban singkat &amp; jelas
               </span>
             </div>
             <div class="hint-box hidden" id="hint-box"></div>
           </div>
 
-          <!-- Practice mode immediate check -->
           <div id="practice-action-wrap" class="hidden" style="margin-top:14px;">
             <button type="button" class="btn btn-green btn-sm" id="btn-check-practice" onclick="checkPracticeAnswer()">
               ✅ Cek Jawaban Sekarang
@@ -1155,7 +592,6 @@
         </div>
       </div>
 
-      <!-- Navigator Peta Soal -->
       <div class="card q-map-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <strong style="color:var(--navy); font-size:14.5px;">🗺️ Peta Soal (Klik nomor untuk pindah atau revisi)</strong>
@@ -1179,6 +615,7 @@
             <div class="score-val" id="res-score">0</div>
             <div class="score-max">dari 100</div>
           </div>
+          <div class="badge-pill" id="res-subject-pill" style="margin-bottom:8px;">Aqidah Akhlaq</div>
           <h2 id="res-title" style="margin:0 0 6px; color:var(--navy);">Hebat Sekali!</h2>
           <p id="res-subtitle" style="margin:0; color:var(--muted); font-weight:700;"></p>
           <div id="cloud-sync-status" style="margin-top:10px; font-size:13px; font-weight:800; color:var(--primary-dark);"></div>
@@ -1214,7 +651,10 @@
             🔗 Salin Link Pantau
           </button>
           <button class="btn btn-primary" onclick="startQuiz('full')">
-            🔄 Kerjakan Kuis Lagi
+            🎲 Main Lagi (Soal Diacak Baru)
+          </button>
+          <button class="btn btn-outline" onclick="goHome()">
+            📚 Ganti Pelajaran
           </button>
         </div>
 
@@ -1240,13 +680,18 @@
           <div>
             <h2 style="margin:0; color:var(--navy);">👨‍👩‍👧 Dasbor Akun Orang Tua</h2>
             <div style="font-size:13.5px; color:var(--muted); font-weight:700;" id="parent-account-subtitle">
-              Memantau perkembangan belajar anak &amp; soal yang perlu diulang
+              Memantau perkembangan belajar anak di semua mata pelajaran
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-soft btn-sm" id="btn-cloud-refresh" onclick="syncFromCloud(true)">🔄 Tarik Data Cloud</button>
             <button class="btn btn-outline btn-sm" onclick="lockParentAccount()">🔒 Kunci Akun</button>
           </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:13.5px; font-weight:800; color:var(--navy);">Filter Mapel:</span>
+          <div id="parent-subject-filter" class="filter-tabs" style="margin-bottom:0;"></div>
         </div>
 
         <div class="parent-nav">
@@ -1283,7 +728,7 @@
           </div>
 
           <div class="chart-box">
-            <strong style="color:var(--navy); font-size:14.5px;">📚 Penguasaan Per Bab (Dari Riwayat Terakhir)</strong>
+            <strong style="color:var(--navy); font-size:14.5px;">📚 Penguasaan Per Bab / Topik (Dari Percobaan Terbaru)</strong>
             <div id="topic-mastery-container" style="margin-top:10px;"></div>
           </div>
         </div>
@@ -1292,7 +737,7 @@
         <div id="pview-wrong" class="hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <p style="margin:0; font-size:14px; color:var(--muted); font-weight:700;">
-              Daftar soal yang pernah dijawab salah oleh anak, lengkap dengan jawaban anak &amp; kunci jawaban untuk bahan belajar bersama.
+              Daftar soal yang dijawab salah oleh anak, lengkap dengan jawaban anak &amp; kunci jawaban untuk bahan belajar bersama.
             </p>
             <button class="btn btn-soft btn-sm" onclick="clearWrongBank()">🗑️ Bersihkan Daftar Salah</button>
           </div>
@@ -1303,7 +748,7 @@
         <div id="pview-history" class="hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <p style="margin:0; font-size:14px; color:var(--muted); font-weight:700;">
-              Semua hasil pengerjaan kuis yang tersimpan atau diterima dari link pantau/cloud.
+              Semua hasil pengerjaan kuis yang tersimpan atau diterima dari Cloud / Link Pantau.
             </p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-soft btn-sm" onclick="exportHistoryJSON()">⬇️ Unduh Backup (.json)</button>
@@ -1340,15 +785,14 @@
           <div class="history-card">
             <h3 style="margin:0 0 6px; color:var(--navy);">☁️ Sinkronisasi Otomatis Jarak Jauh (Google Sheets / Cloud)</h3>
             <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted); font-weight:700; line-height:1.5;">
-              Agar nilai anak di rumah otomatis muncul di HP orang tua dari jarak jauh tanpa perlu kirim link manual:
-              deploy file <code>google-apps-script-sync.gs</code> (sudah disiapkan di folder proyek) sebagai Web App gratis di Google Drive, lalu tempel URL-nya di bawah ini.
+              Sudah terhubung otomatis ke Apps Script Web App Anda di Google Drive (<code>Monitoring Ujian Kawa</code>).
             </p>
             <div class="form-group">
               <label class="form-label" for="p-set-cloud-url">URL Web App Google Apps Script</label>
               <input class="input-box" id="p-set-cloud-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="p-set-room">Kode Ruang Keluarga (bebas, samakan di HP anak &amp; orang tua)</label>
+              <label class="form-label" for="p-set-room">Kode Ruang Keluarga</label>
               <input class="input-box" id="p-set-room" type="text" placeholder="Contoh: KAWA-3SD" />
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1360,9 +804,6 @@
 
           <div class="history-card">
             <h3 style="margin:0 0 6px; color:var(--navy);">📥 Terima Laporan dari Link WhatsApp</h3>
-            <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted); font-weight:700;">
-              Jika anak mengirim Link Pantau lewat WhatsApp, Anda cukup klik link tersebut atau tempel di sini:
-            </p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <input class="input-box" id="p-manual-sync-input" type="text" placeholder="Tempel Link Pantau (#sync=...) di sini" style="flex:1; min-width:220px;" />
               <button class="btn btn-primary btn-sm" onclick="importFromManualSync()">📥 Impor Hasil</button>
@@ -1377,7 +818,7 @@
   <div id="modal-parent-login" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin:0 0 6px; color:var(--navy);">🔐 Masuk Akun Orang Tua</h3>
-      <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted); font-weight:700;" id="parent-login-hint">
+      <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted); font-weight:700;">
         Masukkan PIN Orang Tua (PIN awal default: <strong>1234</strong>). Anda dapat menggantinya di pengaturan akun.
       </p>
       <div class="form-group">
@@ -1408,287 +849,197 @@
 
   <script>
     // =========================================================================
-    // 1. BANK SOAL RESMI (25 SOAL: 15 PILIHAN GANDA + 10 ISIAN SINGKAT)
-    // Sumber: Materi Aqidah Akhlaq Kelas 3 SD Muhammadiyah 1 Candi (Integratif 3)
+    // 1. DAFTAR MATA PELAJARAN (4 MAPEL SESUAI JADWAL & MATERI SD MICA KELAS 3)
     // =========================================================================
-    const QUESTIONS = [
-      // --- BAGIAN A: 15 PILIHAN GANDA ---
+    const SUBJECTS = [
       {
-        id: 1,
-        type: 'pg',
-        bab: 'Bab 1: Mengenal Nabi & Rasul',
-        question: 'Mengimani adanya nabi dan rasul utusan Allah SWT merupakan Rukun Iman yang ke- ...',
-        options: ['2', '3', '4', '5'],
-        answerIndex: 2,
-        explanation: 'Rukun Iman berjumlah 6, dan iman kepada Nabi dan Rasul adalah Rukun Iman yang ke-4.'
+        id: 'aqidah',
+        name: 'Aqidah Akhlaq',
+        icon: '🕌',
+        schedule: 'Senin, 7 Des • 07.00 WIB',
+        desc: 'Nabi & Rasul, Sifat Wajib/Mustahil/Jaiz, & Ulul Azmi'
       },
       {
-        id: 2,
-        type: 'pg',
-        bab: 'Bab 1: Mengenal Nabi & Rasul',
-        question: 'Perbedaan utama antara seorang nabi dan seorang rasul adalah ...',
-        options: [
-          'Nabi tidak menerima wahyu, sedangkan rasul menerima wahyu',
-          'Rasul wajib menyampaikan wahyu kepada umatnya, sedangkan nabi tidak wajib menyampaikan kepada umatnya',
-          'Nabi tidak memiliki sifat jaiz, sedangkan rasul memiliki sifat jaiz',
-          'Rasul selalu berjenis kelamin perempuan, sedangkan nabi laki-laki'
-        ],
-        answerIndex: 1,
-        explanation: 'Nabi diberi wahyu untuk diamalkan sendiri, sedangkan Rasul wajib menyampaikan wahyu Allah SWT kepada umatnya. Setiap rasul pasti nabi, tetapi tidak setiap nabi adalah rasul.'
+        id: 'pancasila',
+        name: 'Pendidikan Pancasila',
+        icon: '🦅',
+        schedule: 'Senin, 7 Des • 09.30 WIB',
+        desc: 'Denah, Arah Mata Angin, Lingkungan, & Sila Pancasila'
       },
       {
-        id: 3,
-        type: 'pg',
-        bab: 'Bab 1: Mengenal Nabi & Rasul',
-        question: 'Jumlah nabi dan rasul pilihan Allah SWT yang disebutkan di dalam Al-Qur’an dan wajib diketahui umat Islam adalah ...',
-        options: ['10', '20', '25', '99'],
-        answerIndex: 2,
-        explanation: 'Ada 25 Nabi dan Rasul yang wajib kita ketahui dan imani, dimulai dari Nabi Adam a.s. hingga Nabi Muhammad SAW.'
+        id: 'ibadah',
+        name: 'Ibadah Syariah',
+        icon: '🤲',
+        schedule: 'Selasa, 8 Des • 07.00 WIB',
+        desc: 'Shalat Jumat (Tata Cara & Adab) & Shalat Dhuha'
       },
       {
-        id: 4,
-        type: 'pg',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Nabi dan rasul selalu berkata jujur dan benar, serta tidak pernah berbohong kepada siapa pun. Sifat wajib ini disebut ...',
-        options: ['Siddiq', 'Amanah', 'Tabligh', 'Fatanah'],
-        answerIndex: 0,
-        explanation: 'Siddiq (صِدْقٌ) artinya jujur atau benar. Kita dapat meneladaninya dengan selalu berkata jujur kepada guru, orang tua, dan teman.'
-      },
-      {
-        id: 5,
-        type: 'pg',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Contoh sikap siswa kelas 3 yang meneladani sifat wajib Amanah di sekolah adalah ...',
-        options: [
-          'Rajin membaca buku pelajaran agar mendapat juara kelas',
-          'Menjaga barang titipan teman dan melaksanakan tugas piket dengan penuh tanggung jawab',
-          'Berani menasihati teman yang berbuat curang',
-          'Selalu tidur siang setelah pulang sekolah'
-        ],
-        answerIndex: 1,
-        explanation: 'Amanah berarti dapat dipercaya. Menjaga titipan, mengerjakan piket, dan menjalankan tugas dengan baik adalah teladan sifat Amanah.'
-      },
-      {
-        id: 6,
-        type: 'pg',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Seorang rasul memiliki sifat wajib Tabligh (menyampaikan wahyu), sehingga mustahil memiliki sifat Kitman yang artinya ...',
-        options: [
-          'Dusta atau berbohong',
-          'Tidak dapat dipercaya',
-          'Menyembunyikan wahyu',
-          'Bodoh'
-        ],
-        answerIndex: 2,
-        explanation: 'Kitman artinya menyembunyikan wahyu (lawan dari Tabligh). Ingat 4 sifat mustahil: Kizib (bohong), Khianat (tidak dapat dipercaya), Kitman (menyembunyikan wahyu), dan Baladah (bodoh).'
-      },
-      {
-        id: 7,
-        type: 'pg',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Para nabi dan rasul juga merasa lapar, haus, mengantuk, makan, dan minum seperti manusia biasa. Sifat kemanusiaan ini disebut sifat ...',
-        options: ['Wajib', 'Mustahil', 'Jaiz', 'Mulia'],
-        answerIndex: 2,
-        explanation: 'Sifat Jaiz (Al-A’radul Basyariyah) adalah sifat kemanusiaan biasa seperti lapar, haus, tidur, dan sakit. Sifat ini tidak mengurangi derajat kemuliaan para rasul.'
-      },
-      {
-        id: 8,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Gelar "Ulul Azmi" terdiri dari kata Ulul dan Azmi. Arti dari kata "Azmi" adalah ...',
-        options: [
-          'Rajin dan cepat selesai',
-          'Keteguhan hati, kesabaran, atau kemauan yang kuat',
-          'Kekayaan dan kekuasaan yang luas',
-          'Kepandaian berdagang'
-        ],
-        answerIndex: 1,
-        explanation: 'Ulul artinya memiliki, sedangkan Azmi artinya keteguhan hati, kesabaran, atau kemauan yang kuat.'
-      },
-      {
-        id: 9,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Ada berapa jumlah rasul pilihan Allah SWT yang mendapatkan gelar mulia Ulul Azmi?',
-        options: ['1 rasul', '3 rasul', '5 rasul', '10 rasul'],
-        answerIndex: 2,
-        explanation: 'Rasul Ulul Azmi berjumlah 5 orang (singkatan NIMIM): Nabi Nuh a.s., Nabi Ibrahim a.s., Nabi Musa a.s., Nabi Isa a.s., dan Nabi Muhammad SAW.'
-      },
-      {
-        id: 10,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Di bawah ini yang BUKAN termasuk golongan 5 Rasul Ulul Azmi adalah ...',
-        options: ['Nabi Nuh a.s.', 'Nabi Adam a.s.', 'Nabi Musa a.s.', 'Nabi Ibrahim a.s.'],
-        answerIndex: 1,
-        explanation: 'Nabi Adam a.s. adalah nabi pertama, tetapi bukan termasuk 5 Rasul Ulul Azmi (Nuh, Ibrahim, Musa, Isa, Muhammad).'
-      },
-      {
-        id: 11,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Meskipun banyak kaumnya menolak dan mengejek dakwahnya, Nabi Nuh a.s. tetap sabar dan menjalankan perintah Allah SWT untuk membuat ...',
-        options: [
-          'Istana batu di puncak gunung',
-          'Kapal besar untuk menyelamatkan orang beriman saat banjir besar',
-          'Bendungan air yang sangat tinggi',
-          'Benteng pertahanan dari besi'
-        ],
-        answerIndex: 1,
-        explanation: 'Allah SWT memerintahkan Nabi Nuh a.s. membuat kapal besar. Ketika banjir besar datang, Nabi Nuh dan orang-orang beriman diselamatkan di dalam kapal.'
-      },
-      {
-        id: 12,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Nabi yang ditentang Raja Namrud, dilemparkan ke dalam api namun atas izin Allah api menjadi dingin, serta diuji perintah menyembelih putranya Nabi Ismail a.s. adalah ...',
-        options: ['Nabi Musa a.s.', 'Nabi Ibrahim a.s.', 'Nabi Nuh a.s.', 'Nabi Isa a.s.'],
-        answerIndex: 1,
-        explanation: 'Nabi Ibrahim a.s. memiliki keteguhan iman luar biasa saat menghadapi Raja Namrud (api menjadi dingin) dan taat ketika diuji menyembelih putranya Nabi Ismail a.s.'
-      },
-      {
-        id: 13,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Nabi Musa a.s. berani membela kebenaran saat menghadapi Raja Fir’aun yang sombong. Mukjizat yang diberikan Allah SWT kepada Nabi Musa a.s. antara lain ...',
-        options: [
-          'Dapat berbicara ketika masih bayi',
-          'Tidak mempan dibakar oleh api yang menyala',
-          'Tongkat berubah menjadi ular dan membelah Laut Merah',
-          'Menurunkan hidangan dari langit'
-        ],
-        answerIndex: 2,
-        explanation: 'Dengan izin Allah, tongkat Nabi Musa a.s. berubah menjadi ular dan dapat membelah Laut Merah agar pengikutnya selamat dari kejaran Fir’aun.'
-      },
-      {
-        id: 14,
-        type: 'pg',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Nabi Isa a.s. adalah putra Maryam yang lahir tanpa ayah atas kehendak Allah SWT. Kitab suci yang diberikan Allah kepada Nabi Isa a.s. adalah kitab ...',
-        options: ['Taurat', 'Zabur', 'Injil', 'Al-Qur’an'],
-        answerIndex: 2,
-        explanation: 'Allah SWT memberikan Kitab Injil kepada Nabi Isa a.s., beserta mukjizat berbicara saat bayi, menyembuhkan orang sakit, dan menghidupkan orang mati atas izin Allah.'
-      },
-      {
-        id: 15,
-        type: 'pg',
-        bab: 'Bab 2: Hikmah Ulul Azmi',
-        question: 'Berikut ini yang merupakan contoh penerapan sifat Rasul Ulul Azmi dalam kehidupan sehari-hari siswa SD adalah ...',
-        options: [
-          'Membalas ejekan teman dengan kata-kata yang kasar',
-          'Ikut menyontek saat ujian karena diajak teman akrab',
-          'Tetap semangat belajar saat pelajaran terasa sulit dan berani berkata jujur',
-          'Menyembunyikan kesalahan agar tidak ketahuan guru'
-        ],
-        answerIndex: 2,
-        explanation: 'Meneladani Ulul Azmi berarti sabar belajar walau sulit (teladan Nabi Nuh), berani berkata jujur (teladan Nabi Ibrahim), dan menolak ajakan menyontek (teladan Nabi Musa).'
-      },
-
-      // --- BAGIAN B: 10 ISIAN SINGKAT ---
-      {
-        id: 16,
-        type: 'isian',
-        bab: 'Bab 1: Mengenal Nabi & Rasul',
-        question: 'Nabi pertama yang diciptakan oleh Allah SWT adalah Nabi ...',
-        displayAnswer: 'Adam a.s.',
-        acceptedAnswers: ['adam', 'adam as', 'nabi adam', 'nabi adam as'],
-        hint: 'Huruf depannya A, terdiri dari 4 huruf (A _ _ _).',
-        explanation: 'Nabi Adam a.s. adalah manusia sekaligus nabi pertama dari 25 Nabi dan Rasul yang wajib diketahui.'
-      },
-      {
-        id: 17,
-        type: 'isian',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Sifat wajib bagi nabi dan rasul yang artinya "cerdas atau bijaksana" adalah ...',
-        displayAnswer: 'Fatanah',
-        acceptedAnswers: ['fatanah', 'fathonah', 'fathanah', 'fatana'],
-        hint: 'Huruf depannya F, terdiri dari 7 huruf (F _ _ _ _ _ _).',
-        explanation: 'Fatanah (فَطَانَةٌ) artinya cerdas atau bijaksana. Teladannya adalah rajin belajar, cermat, dan giat menuntut ilmu.'
-      },
-      {
-        id: 18,
-        type: 'isian',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Kebalikan dari sifat wajib Siddiq (jujur) adalah sifat mustahil ..., yang artinya dusta atau bohong.',
-        displayAnswer: 'Kizib',
-        acceptedAnswers: ['kizib', 'kidzib', 'kadzib', 'kidzb', 'kisib'],
-        hint: 'Huruf depannya K, terdiri dari 5 huruf (K _ _ _ _).',
-        explanation: 'Kizib (كِذْبٌ) berarti dusta atau bohong, merupakan kebalikan dari sifat wajib Siddiq.'
-      },
-      {
-        id: 19,
-        type: 'isian',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Lawan dari sifat wajib Fatanah (cerdas) adalah sifat mustahil Baladah, yang artinya ...',
-        displayAnswer: 'Bodoh',
-        acceptedAnswers: ['bodoh', 'bebal'],
-        hint: 'Huruf depannya B, terdiri dari 5 huruf (B _ _ _ _).',
-        explanation: 'Baladah (بَلَادَةٌ) artinya bodoh. Sifat ini mustahil ada pada diri nabi dan rasul karena para rasul selalu cerdas (Fatanah).'
-      },
-      {
-        id: 20,
-        type: 'isian',
-        bab: 'Bab 1: Sifat Nabi & Rasul',
-        question: 'Sifat wajib Amanah artinya dapat dipercaya, sedangkan sifat mustahil kebalikannya yang artinya tidak dapat dipercaya adalah ...',
-        displayAnswer: 'Khianat',
-        acceptedAnswers: ['khianat', 'khiyanat', 'kianat', 'berkhianat'],
-        hint: 'Huruf depannya K, diawali Kh... (K _ _ _ _ _ _).',
-        explanation: 'Khianat (خِيَانَةٌ) artinya tidak dapat dipercaya, yang merupakan lawan dari sifat wajib Amanah.'
-      },
-      {
-        id: 21,
-        type: 'isian',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Sebelum menjadi rasul, Nabi Muhammad SAW sudah terkenal sangat jujur dan dapat dipercaya sehingga mendapat gelar ...',
-        displayAnswer: 'Al-Amin',
-        acceptedAnswers: ['al amin', 'alamin', 'al-amin', 'gelar al amin'],
-        hint: 'Diawali kata Al-A... (A _ - A _ _ _).',
-        explanation: 'Nabi Muhammad SAW diberi gelar Al-Amin oleh masyarakat Quraisy karena kejujuran dan sikap amanahnya.'
-      },
-      {
-        id: 22,
-        type: 'isian',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Nabi terakhir yang menjadi penutup para nabi (Khatamul Anbiya’) dan menerima Al-Qur’an adalah Nabi ...',
-        displayAnswer: 'Muhammad SAW',
-        acceptedAnswers: ['muhammad', 'muhammad saw', 'nabi muhammad', 'nabi muhammad saw', 'muhamad', 'muhamad saw'],
-        hint: 'Huruf depannya M, nama rasul terakhir kita (M _ _ _ _ _ _ _).',
-        explanation: 'Nabi Muhammad SAW adalah rasul terakhir (Khatamul Anbiya’) sekaligus salah satu dari 5 Rasul Ulul Azmi.'
-      },
-      {
-        id: 23,
-        type: 'isian',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Allah SWT menyebutkan tentang Rasul Ulul Azmi di dalam Al-Qur’an pada surat Al-Ahqaf ayat ...',
-        displayAnswer: '35',
-        acceptedAnswers: ['35', 'ayat 35', 'tiga puluh lima'],
-        hint: 'Berupa angka puluhan di antara 30 dan 40 (3 _).',
-        explanation: 'QS. Al-Ahqaf ayat 35 berisi perintah Allah kepada Nabi Muhammad SAW untuk bersabar sebagaimana para Rasul Ulul Azmi terdahulu.'
-      },
-      {
-        id: 24,
-        type: 'isian',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Agar mudah menghafal 5 Rasul Ulul Azmi (Nuh, Ibrahim, Musa, Isa, Muhammad), kita dapat menggunakan singkatan kata ...',
-        displayAnswer: 'NIMIM',
-        acceptedAnswers: ['nimim'],
-        hint: 'Gabungan huruf depan N - I - M - I - M (5 huruf).',
-        explanation: 'Singkatan NIMIM berarti: Nuh, Ibrahim, Musa, Isa, dan Muhammad.'
-      },
-      {
-        id: 25,
-        type: 'isian',
-        bab: 'Bab 2: Nabi Ulul Azmi',
-        question: 'Nabi Ulul Azmi yang dikenal sebagai "Bapaknya Para Nabi" dan diuji dengan perintah menyembelih putranya adalah Nabi ...',
-        displayAnswer: 'Ibrahim a.s.',
-        acceptedAnswers: ['ibrahim', 'ibrahim as', 'nabi ibrahim', 'nabi ibrahim as'],
-        hint: 'Huruf depannya I, ayah dari Nabi Ismail a.s. (I _ _ _ _ _ _).',
-        explanation: 'Nabi Ibrahim a.s. dikenal sebagai Bapaknya Para Nabi dan sangat teguh imannya menghadapi Raja Namrud serta ujian perintah kurban.'
+        id: 'bindo',
+        name: 'Bahasa Indonesia',
+        icon: '📖',
+        schedule: 'Selasa, 8 Des • 09.30 WIB',
+        desc: 'Profesi, Kalimat Aktif-Pasif, Poster, & Cerita Popu-Lilu'
       }
     ];
 
     // =========================================================================
-    // 2. STORAGE & STATE
+    // 2. BANK SOAL LENGKAP (30 SOAL PER MAPEL = 18 PG + 12 ISIAN)
+    // Setiap sesi kuis akan mengacak dan memilih 15 PG + 10 Isian = 25 Soal!
+    // =========================================================================
+    const QUESTION_BANKS = {
+      // -----------------------------------------------------------------------
+      // MAPEL 1: AQIDAH AKHLAQ (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      aqidah: [
+        { id: 'aq_1', type: 'pg', bab: 'Bab 1: Nabi & Rasul', question: 'Mengimani adanya nabi dan rasul utusan Allah SWT merupakan Rukun Iman yang ke- ...', options: ['2', '3', '4', '5'], answerIndex: 2, explanation: 'Rukun Iman ada 6, dan iman kepada Nabi dan Rasul adalah Rukun Iman yang ke-4.' },
+        { id: 'aq_2', type: 'pg', bab: 'Bab 1: Nabi & Rasul', question: 'Perbedaan utama antara seorang nabi dan seorang rasul adalah ...', options: ['Nabi tidak menerima wahyu, sedangkan rasul menerima wahyu', 'Rasul wajib menyampaikan wahyu kepada umatnya, sedangkan nabi tidak wajib menyampaikan kepada umatnya', 'Nabi tidak memiliki sifat jaiz, sedangkan rasul memiliki sifat jaiz', 'Rasul hanya berdakwah kepada keluarganya saja'], answerIndex: 1, explanation: 'Nabi menerima wahyu untuk diamalkan sendiri, sedangkan Rasul wajib menyampaikan wahyu Allah SWT kepada umatnya.' },
+        { id: 'aq_3', type: 'pg', bab: 'Bab 1: Nabi & Rasul', question: 'Jumlah nabi dan rasul pilihan Allah SWT yang disebutkan dalam Al-Qur’an dan wajib diketahui umat Islam adalah ...', options: ['10', '20', '25', '99'], answerIndex: 2, explanation: 'Umat Islam wajib mengetahui dan mengimani 25 Nabi dan Rasul dari Nabi Adam a.s. hingga Nabi Muhammad SAW.' },
+        { id: 'aq_4', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Nabi dan rasul selalu berkata benar dan tidak pernah berbohong kepada siapa pun. Sifat wajib ini disebut ...', options: ['Siddiq', 'Amanah', 'Tabligh', 'Fatanah'], answerIndex: 0, explanation: 'Siddiq (صِدْقٌ) artinya jujur atau benar.' },
+        { id: 'aq_5', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Contoh sikap siswa kelas 3 yang meneladani sifat wajib Amanah di sekolah adalah ...', options: ['Rajin membaca buku agar mendapat nilai tinggi', 'Menjaga barang titipan teman dan mengerjakan tugas piket dengan tanggung jawab', 'Berani menasihati teman yang berbuat curang', 'Datang ke sekolah lebih pagi untuk bermain bola'], answerIndex: 1, explanation: 'Amanah artinya dapat dipercaya. Menjaga titipan dan melaksanakan piket adalah teladan sifat Amanah.' },
+        { id: 'aq_6', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Rasul memiliki sifat wajib Tabligh (menyampaikan wahyu), sehingga mustahil memiliki sifat Kitman yang artinya ...', options: ['Dusta atau berbohong', 'Tidak dapat dipercaya', 'Menyembunyikan wahyu', 'Bodoh'], answerIndex: 2, explanation: 'Kitman artinya menyembunyikan wahyu, yang merupakan kebalikan dari Tabligh.' },
+        { id: 'aq_7', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Para nabi dan rasul juga merasa lapar, haus, mengantuk, dan sakit seperti manusia biasa. Sifat kemanusiaan ini disebut sifat ...', options: ['Wajib', 'Mustahil', 'Jaiz', 'Mulia'], answerIndex: 2, explanation: 'Sifat Jaiz (Al-A’radul Basyariyah) adalah sifat kemanusiaan biasa dan tidak mengurangi kemuliaan rasul.' },
+        { id: 'aq_8', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Di bawah ini yang termasuk contoh penerapan sifat Fatanah bagi siswa kelas 3 adalah ...', options: ['Selalu menjaga titipan orang tua dengan baik', 'Rajin belajar, cermat, dan giat menuntut ilmu', 'Selalu berkata jujur kepada guru dan teman', 'Berani menasihati teman agar berbuat baik'], answerIndex: 1, explanation: 'Fatanah artinya cerdas/bijaksana, diteladani dengan rajin belajar dan giat menuntut ilmu.' },
+        { id: 'aq_9', type: 'pg', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Pasangan sifat wajib dan sifat mustahil nabi dan rasul yang paling tepat di bawah ini adalah ...', options: ['Siddiq lawannya Khianat', 'Amanah lawannya Kizib', 'Tabligh lawannya Kitman', 'Fatanah lawannya Kizib'], answerIndex: 2, explanation: 'Siddiq–Kizib, Amanah–Khianat, Tabligh–Kitman, Fatanah–Baladah.' },
+        { id: 'aq_10', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Gelar "Ulul Azmi" terdiri dari kata Ulul dan Azmi. Arti dari kata "Azmi" adalah ...', options: ['Rajin dan cepat selesai', 'Keteguhan hati, kesabaran, atau kemauan yang kuat', 'Kekayaan dan kekuasaan yang luas', 'Kepandaian berdagang'], answerIndex: 1, explanation: 'Ulul artinya memiliki, sedangkan Azmi artinya keteguhan hati, kesabaran, atau kemauan yang kuat.' },
+        { id: 'aq_11', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Ada berapa jumlah rasul pilihan Allah SWT yang mendapatkan gelar mulia Ulul Azmi?', options: ['1 rasul', '3 rasul', '5 rasul', '10 rasul'], answerIndex: 2, explanation: 'Rasul Ulul Azmi ada 5 (NIMIM): Nuh a.s., Ibrahim a.s., Musa a.s., Isa a.s., dan Muhammad SAW.' },
+        { id: 'aq_12', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Di bawah ini yang BUKAN termasuk golongan 5 Rasul Ulul Azmi adalah ...', options: ['Nabi Nuh a.s.', 'Nabi Adam a.s.', 'Nabi Musa a.s.', 'Nabi Ibrahim a.s.'], answerIndex: 1, explanation: 'Nabi Adam a.s. adalah nabi pertama, tetapi bukan termasuk 5 Rasul Ulul Azmi.' },
+        { id: 'aq_13', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Meskipun kaumnya mengejek dakwahnya, Nabi Nuh a.s. tetap sabar dan membuat ... atas perintah Allah SWT.', options: ['Istana batu di atas bukit', 'Kapal besar untuk menyelamatkan orang beriman saat banjir besar', 'Bendungan air yang tinggi', 'Benteng besi yang kokoh'], answerIndex: 1, explanation: 'Allah memerintahkan Nabi Nuh a.s. membuat kapal besar saat menghadapi banjir besar.' },
+        { id: 'aq_14', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi yang ditentang Raja Namrud, dilempar ke dalam api namun api menjadi dingin atas izin Allah, dan diuji perintah menyembelih Nabi Ismail a.s. adalah ...', options: ['Nabi Musa a.s.', 'Nabi Ibrahim a.s.', 'Nabi Nuh a.s.', 'Nabi Isa a.s.'], answerIndex: 1, explanation: 'Nabi Ibrahim a.s. memiliki keteguhan iman luar biasa saat menghadapi Raja Namrud dan ujian kurban.' },
+        { id: 'aq_15', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi Musa a.s. berani membela kebenaran di hadapan Raja Fir’aun yang sombong. Mukjizat Nabi Musa a.s. antara lain ...', options: ['Bisa berbicara ketika masih bayi', 'Tidak mempan dibakar api yang menyala', 'Tongkat berubah menjadi ular dan dapat membelah Laut Merah', 'Menyembuhkan orang sakit atas izin Allah'], answerIndex: 2, explanation: 'Tongkat Nabi Musa a.s. atas izin Allah berubah menjadi ular dan membelah Laut Merah.' },
+        { id: 'aq_16', type: 'pg', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi Isa a.s. adalah putra Maryam yang lahir tanpa ayah atas kehendak Allah SWT. Kitab suci yang diterima Nabi Isa a.s. adalah ...', options: ['Taurat', 'Zabur', 'Injil', 'Al-Qur’an'], answerIndex: 2, explanation: 'Allah SWT menurunkan Kitab Injil kepada Nabi Isa a.s.' },
+        { id: 'aq_17', type: 'pg', bab: 'Bab 2: Hikmah Ulul Azmi', question: 'Di bawah ini yang merupakan sifat utama Rasul Ulul Azmi adalah, KECUALI ...', options: ['Sabar menghadapi ujian', 'Teguh pendirian membela kebenaran', 'Egois dan mudah menyerah', 'Ikhlas menjalankan perintah Allah'], answerIndex: 2, explanation: 'Rasul Ulul Azmi bersifat sabar, tekun, teguh pendirian, ikhlas, dan berani — bukan egois.' },
+        { id: 'aq_18', type: 'pg', bab: 'Bab 2: Hikmah Ulul Azmi', question: 'Contoh penerapan sifat Rasul Ulul Azmi bagi siswa SD dalam kehidupan sehari-hari adalah ...', options: ['Membalas ejekan teman dengan kata kasar', 'Ikut menyontek saat ujian bersama teman', 'Tetap semangat belajar saat pelajaran sulit dan berani berkata jujur', 'Menyembunyikan kesalahan agar tidak dimarahi'], answerIndex: 2, explanation: 'Tetap sabar belajar dan berani jujur meneladani kesabaran serta keteguhan Rasul Ulul Azmi.' },
+        // Isian Aq
+        { id: 'aq_19', type: 'isian', bab: 'Bab 1: Nabi & Rasul', question: 'Nabi pertama yang diciptakan oleh Allah SWT adalah Nabi ...', displayAnswer: 'Adam a.s.', acceptedAnswers: ['adam', 'adam as', 'nabi adam', 'nabi adam as'], hint: 'Huruf depannya A (A _ _ _).', explanation: 'Nabi Adam a.s. adalah manusia dan nabi pertama dari 25 Nabi dan Rasul.' },
+        { id: 'aq_20', type: 'isian', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Sifat wajib bagi nabi dan rasul yang artinya "cerdas atau bijaksana" adalah ...', displayAnswer: 'Fatanah', acceptedAnswers: ['fatanah', 'fathonah', 'fathanah', 'fatana'], hint: 'Huruf depannya F (F _ _ _ _ _ _).', explanation: 'Fatanah (فَطَانَةٌ) artinya cerdas atau bijaksana.' },
+        { id: 'aq_21', type: 'isian', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Kebalikan dari sifat wajib Siddiq (jujur) adalah sifat mustahil ..., yang artinya dusta atau bohong.', displayAnswer: 'Kizib', acceptedAnswers: ['kizib', 'kidzib', 'kadzib', 'kidzb', 'kisib'], hint: 'Huruf depannya K (K _ _ _ _).', explanation: 'Kizib (كِذْبٌ) berarti dusta atau bohong.' },
+        { id: 'aq_22', type: 'isian', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Lawan dari sifat wajib Fatanah (cerdas) adalah sifat mustahil Baladah, yang artinya ...', displayAnswer: 'Bodoh', acceptedAnswers: ['bodoh', 'bebal'], hint: 'Huruf depannya B (B _ _ _ _).', explanation: 'Baladah (بَلَادَةٌ) artinya bodoh.' },
+        { id: 'aq_23', type: 'isian', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Sifat wajib Amanah artinya dapat dipercaya, sedangkan sifat mustahil kebalikannya yang artinya tidak dapat dipercaya adalah ...', displayAnswer: 'Khianat', acceptedAnswers: ['khianat', 'khiyanat', 'kianat'], hint: 'Diawali Kh... (K _ _ _ _ _ _).', explanation: 'Khianat artinya tidak dapat dipercaya.' },
+        { id: 'aq_24', type: 'isian', bab: 'Bab 1: Sifat Nabi & Rasul', question: 'Sifat kemanusiaan biasa seperti lapar, haus, dan tidur yang dimiliki para rasul disebut sifat ...', displayAnswer: 'Jaiz', acceptedAnswers: ['jaiz', 'sifat jaiz', 'al aradul basyariyah', 'al-aradul basyariyah'], hint: 'Terdiri dari 4 huruf, diawali J (J _ _ _).', explanation: 'Sifat Jaiz (Al-A’radul Basyariyah) adalah sifat kemanusiaan biasa pada rasul.' },
+        { id: 'aq_25', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Sebelum diangkat menjadi rasul, Nabi Muhammad SAW sudah terkenal jujur sehingga mendapat gelar ...', displayAnswer: 'Al-Amin', acceptedAnswers: ['al amin', 'alamin', 'al-amin'], hint: 'Diawali Al-A... (A _ - A _ _ _).', explanation: 'Nabi Muhammad SAW mendapat gelar Al-Amin (dapat dipercaya).' },
+        { id: 'aq_26', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi terakhir yang menjadi penutup para nabi (Khatamul Anbiya’) dan menerima Al-Qur’an adalah Nabi ...', displayAnswer: 'Muhammad SAW', acceptedAnswers: ['muhammad', 'muhammad saw', 'nabi muhammad', 'nabi muhammad saw', 'muhamad'], hint: 'Huruf depannya M (M _ _ _ _ _ _ _).', explanation: 'Nabi Muhammad SAW adalah penutup para nabi dan rasul.' },
+        { id: 'aq_27', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Allah SWT menyebut tentang Ulul Azmi di dalam Al-Qur’an pada surat Al-Ahqaf ayat ...', displayAnswer: '35', acceptedAnswers: ['35', 'ayat 35', 'tiga puluh lima'], hint: 'Angka di antara 30 dan 40 (3 _).', explanation: 'QS. Al-Ahqaf ayat 35 menyebutkan kesabaran para Rasul Ulul Azmi.' },
+        { id: 'aq_28', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Untuk memudahkan menghafal 5 Rasul Ulul Azmi (Nuh, Ibrahim, Musa, Isa, Muhammad), kita memakai singkatan ...', displayAnswer: 'NIMIM', acceptedAnswers: ['nimim'], hint: 'Gabungan huruf depan N-I-M-I-M.', explanation: 'NIMIM = Nuh, Ibrahim, Musa, Isa, Muhammad.' },
+        { id: 'aq_29', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi Ulul Azmi yang dikenal sebagai "Bapaknya Para Nabi" dan ayahnya Nabi Ismail a.s. adalah Nabi ...', displayAnswer: 'Ibrahim a.s.', acceptedAnswers: ['ibrahim', 'ibrahim as', 'nabi ibrahim', 'nabi ibrahim as'], hint: 'Huruf depannya I (I _ _ _ _ _ _).', explanation: 'Nabi Ibrahim a.s. dikenal sebagai Bapaknya Para Nabi.' },
+        { id: 'aq_30', type: 'isian', bab: 'Bab 2: Nabi Ulul Azmi', question: 'Nabi Ulul Azmi yang dapat berbicara ketika masih bayi atas izin Allah SWT adalah Nabi ...', displayAnswer: 'Isa a.s.', acceptedAnswers: ['isa', 'isa as', 'nabi isa', 'nabi isa as'], hint: 'Putra Maryam, terdiri dari 3 huruf (I _ _).', explanation: 'Nabi Isa a.s. memiliki mukjizat berbicara saat masih bayi, menyembuhkan orang sakit, dan menghidupkan orang mati atas izin Allah.' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 2: PENDIDIKAN PANCASILA (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      pancasila: [
+        { id: 'pp_1', type: 'pg', bab: 'Lingkungan & Denah', question: 'Gabungan beberapa Kepala Keluarga (KK) yang tinggal berdekatan untuk memudahkan komunikasi membentuk ...', options: ['Rukun Tetangga (RT)', 'Rukun Warga (RW)', 'Kelurahan', 'Kecamatan'], answerIndex: 0, explanation: 'Beberapa Kepala Keluarga (KK) yang berdekatan membentuk Rukun Tetangga (RT) di bawah pimpinan Ketua RT.' },
+        { id: 'pp_2', type: 'pg', bab: 'Lingkungan & Denah', question: 'Dataran tinggi umumnya terdiri dari wilayah berikut, KECUALI ...', options: ['Pegunungan', 'Perkebunan', 'Danau', 'Pusat perkantoran dan persawahan'], answerIndex: 3, explanation: 'Dataran tinggi umumnya terdiri dari pegunungan, perkebunan, dan danau; sedangkan persawahan, perkotaan, dan perkantoran berada di dataran rendah.' },
+        { id: 'pp_3', type: 'pg', bab: 'Lingkungan & Denah', question: 'Denah adalah gambar yang menunjukkan ...', options: ['Pemandangan alam pegunungan', 'Letak tempat atau ruangan', 'Hewan dan tumbuhan di hutan', 'Cerita rakyat daerah'], answerIndex: 1, explanation: 'Denah adalah gambar lokasi atau letak dari suatu tempat atau ruangan agar lebih mudah ditemukan.' },
+        { id: 'pp_4', type: 'pg', bab: 'Lingkungan & Denah', question: 'Simbol pada denah digunakan untuk ...', options: ['Membuat denah lebih indah saja', 'Menunjukkan letak tempat dengan tanda khusus', 'Mewarnai gambar agar ramai', 'Menyembunyikan ruangan penting'], answerIndex: 1, explanation: 'Simbol pada denah berfungsi menunjukkan letak tempat atau bangunan dengan tanda khusus.' },
+        { id: 'pp_5', type: 'pg', bab: 'Lingkungan & Denah', question: 'Arah mata angin yang berada di bagian atas pada denah biasanya menunjukkan arah ...', options: ['Selatan', 'Barat', 'Timur', 'Utara'], answerIndex: 3, explanation: 'Pada denah atau peta, arah atas selalu menunjukkan arah Utara.' },
+        { id: 'pp_6', type: 'pg', bab: 'Lingkungan & Denah', question: 'Jika posisi perpustakaan berada di sebelah barat kelas, maka pada denah letak perpustakaan adalah ...', options: ['Di timur kelas', 'Di samping kiri kelas', 'Di belakang kelas', 'Di depan kelas'], answerIndex: 1, explanation: 'Karena atas = Utara dan kanan = Timur, maka sebelah Barat berada di samping kiri.' },
+        { id: 'pp_7', type: 'pg', bab: 'Lingkungan & Denah', question: 'Jika di denah sekolah, Mica Mart berada di utara lapangan, maka letak Mica Mart adalah ...', options: ['Di atas lapangan', 'Di samping kiri lapangan', 'Di bawah lapangan', 'Di sebelah kanan lapangan'], answerIndex: 0, explanation: 'Utara pada denah berada di sisi atas, jadi di utara lapangan berarti di atas lapangan.' },
+        { id: 'pp_8', type: 'pg', bab: 'Lingkungan & Denah', question: 'Arah mata angin yang berlawanan dengan arah Timur adalah ...', options: ['Barat', 'Selatan', 'Utara', 'Tenggara'], answerIndex: 0, explanation: 'Timur (kanan) berlawanan dengan Barat (kiri), sedangkan Utara (atas) berlawanan dengan Selatan (bawah).' },
+        { id: 'pp_9', type: 'pg', bab: 'Makna Sila Pancasila', question: 'Sila pertama Pancasila berbunyi ...', options: ['Kemanusiaan yang Adil dan Beradab', 'Persatuan Indonesia', 'Ketuhanan Yang Maha Esa', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia'], answerIndex: 2, explanation: 'Sila ke-1 Pancasila berbunyi "Ketuhanan Yang Maha Esa" dengan lambang Bintang Emas.' },
+        { id: 'pp_10', type: 'pg', bab: 'Makna Sila Pancasila', question: 'Lambang sila pertama Pancasila adalah Bintang Emas yang memiliki makna ...', options: ['Hubungan antarmanusia yang kuat', 'Cahaya dari Allah, tanda kepercayaan kepada Allah', 'Tempat berlindung yang nyaman bersama', 'Semangat musyawarah dan kompak'], answerIndex: 1, explanation: 'Bintang Emas melambangkan cahaya dari Allah dan kepercayaan bangsa Indonesia kepada Tuhan Yang Maha Esa.' },
+        { id: 'pp_11', type: 'pg', bab: 'Makna Sila Pancasila', question: 'Sila kedua Pancasila dilambangkan dengan Rantai Emas yang bermakna ...', options: ['Kebutuhan sandang dan pangan tercukupi', 'Hubungan antarmanusia yang kuat dan saling memahami', 'Musyawarah dalam mengambil keputusan', 'Persatuan dalam keberagaman'], answerIndex: 1, explanation: 'Rantai Emas melambangkan hubungan antarmanusia yang kuat, saling menyayangi, dan saling memahami.' },
+        { id: 'pp_12', type: 'pg', bab: 'Makna Sila Pancasila', question: 'Sila keempat Pancasila dilambangkan dengan gambar ...', options: ['Rantai emas', 'Kepala banteng', 'Pohon beringin', 'Padi dan kapas'], answerIndex: 1, explanation: 'Sila ke-4 (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan) berlambang Kepala Banteng.' },
+        { id: 'pp_13', type: 'pg', bab: 'Makna Sila Pancasila', question: 'Pada simbol sila kelima Pancasila, "kapas" dan "padi" masing-masing menggambarkan kebutuhan ...', options: ['Papan dan hiburan', 'Sandang dan pangan', 'Pendidikan dan kesehatan', 'Kendaraan dan listrik'], answerIndex: 1, explanation: 'Kapas menggambarkan kebutuhan sandang (pakaian), sedangkan padi menggambarkan kebutuhan pangan (makanan).' },
+        { id: 'pp_14', type: 'pg', bab: 'Penerapan Sila Pancasila', question: 'Dinda membantu temannya yang jatuh di halaman sekolah. Sikap Dinda mencerminkan pengamalan sila ke- ...', options: ['Pertama', 'Kedua', 'Ketiga', 'Keempat'], answerIndex: 1, explanation: 'Membantu teman yang kesulitan/terjatuh dan saling menyayangi sesama adalah pengamalan sila ke-2.' },
+        { id: 'pp_15', type: 'pg', bab: 'Penerapan Sila Pancasila', question: 'Contoh pengamalan sila pertama Pancasila adalah ...', options: ['Menghormati teman yang berbeda agama saat beribadah', 'Bermusyawarah memilih ketua kelas', 'Kerja bakti membersihkan halaman sekolah', 'Menabung uang jajan di celengan'], answerIndex: 0, explanation: 'Berdoa, beribadah, dan menghormati teman yang berbeda agama termasuk nilai ketuhanan pada sila ke-1.' },
+        { id: 'pp_16', type: 'pg', bab: 'Penerapan Sila Pancasila', question: 'Rafi dan teman-temannya bekerja sama membersihkan kelas serta berdiri khidmat saat upacara bendera. Hal itu mencerminkan sila ke- ...', options: ['Pertama', 'Kedua', 'Ketiga', 'Keempat'], answerIndex: 2, explanation: 'Gotong royong, menjaga kerukunan tanpa membeda-bedakan, dan mengikuti upacara bendera dengan khidmat adalah pengamalan sila ke-3 (Persatuan Indonesia).' },
+        { id: 'pp_17', type: 'pg', bab: 'Penerapan Sila Pancasila', question: 'Contoh perilaku yang sesuai dengan sila keempat Pancasila di kelas adalah ...', options: ['Berdoa sebelum makan siang', 'Menolong adik mengerjakan PR', 'Mengikuti hasil musyawarah dengan lapang dada dan memberi kesempatan teman berbicara', 'Menabung sebagian uang saku'], answerIndex: 2, explanation: 'Musyawarah, menghargai pendapat saat diskusi, dan menerima keputusan bersama mencerminkan sila ke-4.' },
+        { id: 'pp_18', type: 'pg', bab: 'Penerapan Sila Pancasila', question: 'Sila kelima Pancasila mengajarkan kita untuk ...', options: ['Memaksakan kehendak saat rapat', 'Berlaku adil kepada semua orang dan tidak merusak fasilitas sekolah', 'Beribadah tepat waktu', 'Mengikuti upacara dengan tertib'], answerIndex: 1, explanation: 'Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) mengajarkan keadilan, rajin menabung, bekerja keras, dan menjaga fasilitas umum.' },
+        // Isian Pancasila
+        { id: 'pp_19', type: 'isian', bab: 'Lingkungan & Denah', question: 'Indonesia adalah negara kepulauan yang membentang dari Sabang sampai Merauke dengan lebih dari ... ribu pulau.', displayAnswer: '17 (17.000 pulau)', acceptedAnswers: ['17', '17000', '17 000', '17 ribu', 'tujuh belas', 'tujuh belas ribu'], hint: 'Angkanya 17 atau 17.000.', explanation: 'Indonesia memiliki lebih dari 17.000 pulau dari Sabang sampai Merauke.' },
+        { id: 'pp_20', type: 'isian', bab: 'Lingkungan & Denah', question: 'Kumpulan beberapa Rukun Tetangga (RT) akan membentuk Rukun Warga atau disingkat ...', displayAnswer: 'RW', acceptedAnswers: ['rw', 'rukun warga'], hint: 'Singkatan 2 huruf (R _).', explanation: 'Gabungan beberapa RT membentuk RW (Rukun Warga) yang dipimpin Ketua RW.' },
+        { id: 'pp_21', type: 'isian', bab: 'Lingkungan & Denah', question: 'Gambar sederhana yang berfungsi sebagai petunjuk lokasi atau letak suatu tempat agar mudah ditemukan disebut ...', displayAnswer: 'Denah', acceptedAnswers: ['denah'], hint: 'Huruf depannya D, terdiri dari 5 huruf (D _ _ _ _).', explanation: 'Denah adalah gambar lokasi atau letak dari suatu tempat.' },
+        { id: 'pp_22', type: 'isian', bab: 'Lingkungan & Denah', question: 'Tanda panah yang biasa terdapat pada pojok denah berfungsi menunjukkan arah ...', displayAnswer: 'Mata angin', acceptedAnswers: ['mata angin', 'arah mata angin', 'utara'], hint: 'Dua kata: M _ _ _  A _ _ _ _.', explanation: 'Tanda panah pada denah menunjukkan arah mata angin (biasanya menunjuk ke Utara).' },
+        { id: 'pp_23', type: 'isian', bab: 'Lingkungan & Denah', question: 'Jika pada denah arah atas adalah Utara, maka arah yang berada di bagian bawah adalah ...', displayAnswer: 'Selatan', acceptedAnswers: ['selatan'], hint: 'Huruf depannya S (S _ _ _ _ _ _).', explanation: 'Arah Selatan berlawanan dengan Utara, sehingga terletak di bagian bawah denah.' },
+        { id: 'pp_24', type: 'isian', bab: 'Makna Sila Pancasila', question: 'Semboyan bangsa Indonesia yang tertulis pada pita yang dicengkeram burung Garuda Pancasila adalah ...', displayAnswer: 'Bhinneka Tunggal Ika', acceptedAnswers: ['bhinneka tunggal ika', 'bhineka tunggal ika'], hint: 'Tiga kata: B _ _ _ _ _ _ _  T _ _ _ _ _ _  I _ _.', explanation: 'Bhinneka Tunggal Ika artinya berbeda-beda tetapi tetap satu jua.' },
+        { id: 'pp_25', type: 'isian', bab: 'Makna Sila Pancasila', question: 'Sila ketiga Pancasila yang berbunyi "Persatuan Indonesia" dilambangkan dengan gambar pohon ...', displayAnswer: 'Beringin', acceptedAnswers: ['beringin', 'pohon beringin'], hint: 'Pohon rindang tempat berteduh, diawali B (B _ _ _ _ _ _ _).', explanation: 'Pohon Beringin melambangkan tempat berlindung bersama dan persatuan bangsa.' },
+        { id: 'pp_26', type: 'isian', bab: 'Makna Sila Pancasila', question: 'Lambang sila kedua Pancasila (Kemanusiaan yang Adil dan Beradab) adalah ...', displayAnswer: 'Rantai emas', acceptedAnswers: ['rantai', 'rantai emas'], hint: 'Mata rantai yang saling terikat berwarna emas (R _ _ _ _ _  E _ _ _).', explanation: 'Rantai Emas melambangkan hubungan antarmanusia yang kuat dan saling memahami.' },
+        { id: 'pp_27', type: 'isian', bab: 'Makna Sila Pancasila', question: 'Lambang sila pertama Pancasila (Ketuhanan Yang Maha Esa) adalah ...', displayAnswer: 'Bintang emas', acceptedAnswers: ['bintang', 'bintang emas'], hint: 'Bersinar di tengah perisai Garuda (B _ _ _ _ _ _).', explanation: 'Bintang Emas adalah simbol sila ke-1 Pancasila.' },
+        { id: 'pp_28', type: 'isian', bab: 'Penerapan Sila Pancasila', question: 'Pemilihan ketua kelas melalui pemungutan suara atau diskusi bersama merupakan pengamalan sila ke- ...', displayAnswer: '4 (Keempat)', acceptedAnswers: ['4', 'keempat', 'empat', 'sila 4', 'sila keempat'], hint: 'Angka antara 3 dan 5.', explanation: 'Musyawarah dan pemungutan suara memilih ketua kelas mencerminkan sila ke-4.' },
+        { id: 'pp_29', type: 'isian', bab: 'Penerapan Sila Pancasila', question: 'Kegiatan menabung sebagian uang saku dan bersikap adil kepada sesama sesuai dengan sila ke- ...', displayAnswer: '5 (Kelima)', acceptedAnswers: ['5', 'kelima', 'lima', 'sila 5', 'sila kelima'], hint: 'Sila terakhir Pancasila.', explanation: 'Menabung, bekerja keras, dan berlaku adil adalah pengamalan sila ke-5.' },
+        { id: 'pp_30', type: 'isian', bab: 'Penerapan Sila Pancasila', question: 'Berdoa sebelum dan sesudah belajar serta shalat berjamaah di sekolah mencerminkan pengamalan sila ke- ...', displayAnswer: '1 (Kesatu / Pertama)', acceptedAnswers: ['1', 'pertama', 'kesatu', 'satu', 'sila 1', 'sila pertama'], hint: 'Sila paling awal Pancasila.', explanation: 'Ibadah dan berdoa kepada Allah SWT merupakan pengamalan sila ke-1 Pancasila.' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 3: IBADAH SYARIAH (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      ibadah: [
+        { id: 'is_1', type: 'pg', bab: 'Shalat Jumat', question: 'Shalat Jumat adalah shalat fardhu yang dikerjakan pada hari Jumat di waktu ...', options: ['Subuh', 'Dzuhur', 'Ashar', 'Maghrib'], answerIndex: 1, explanation: 'Shalat Jumat dilaksanakan pada hari Jumat di waktu Dzuhur untuk menggantikan shalat Dzuhur.' },
+        { id: 'is_2', type: 'pg', bab: 'Shalat Jumat', question: 'Jumlah rakaat pada pelaksanaan shalat Jumat adalah ... rakaat.', options: ['Satu', 'Dua', 'Tiga', 'Empat'], answerIndex: 1, explanation: 'Shalat Jumat dilaksanakan sebanyak 2 rakaat secara berjamaah setelah dua khutbah.' },
+        { id: 'is_3', type: 'pg', bab: 'Shalat Jumat', question: 'Hukum melaksanakan shalat Jumat bagi laki-laki muslim yang sudah baligh, berakal, dan tidak berhalangan adalah ...', options: ['Sunnah muakkad', 'Wajib ‘ain', 'Makruh', 'Mubah'], answerIndex: 1, explanation: 'Hukum shalat Jumat adalah wajib ‘ain bagi laki-laki muslim yang sudah baligh dan tidak memiliki uzur syar’i.' },
+        { id: 'is_4', type: 'pg', bab: 'Shalat Jumat', question: 'Sebelum shalat Jumat dimulai, khatib menyampaikan khutbah sebanyak ... kali.', options: ['Sekali', 'Dua kali', 'Tiga kali', 'Empat kali'], answerIndex: 1, explanation: 'Shalat Jumat didahului oleh dua khutbah (khutbah pertama dan khutbah kedua).' },
+        { id: 'is_5', type: 'pg', bab: 'Shalat Jumat', question: 'Isi pesan yang disampaikan oleh khatib ketika berkhutbah Jumat adalah ...', options: ['Cerita dongeng pengantar tidur', 'Nasihat, peringatan, dan ajakan bertakwa kepada Allah SWT', 'Jadwal pelajaran sekolah minggu depan', 'Promosi barang dagangan'], answerIndex: 1, explanation: 'Khutbah berisi nasihat, peringatan, dan seruan/ajakan untuk bertakwa kepada Allah SWT.' },
+        { id: 'is_6', type: 'pg', bab: 'Shalat Jumat', question: 'Ketika khatib sedang menyampaikan khutbah Jumat, adab yang wajib kita lakukan adalah ...', options: ['Mengobrol pelan dengan teman', 'Bermain ponsel di pojok masjid', 'Diam, duduk tenang, dan mendengarkan khutbah', 'Menegur teman yang berisik dengan suara keras'], answerIndex: 2, explanation: 'Saat khutbah berlangsung kita wajib diam dan mendengarkan, bahkan dilarang berbicara meski untuk menegur teman.' },
+        { id: 'is_7', type: 'pg', bab: 'Shalat Jumat', question: 'Perintah Allah agar bersegera mengingat Allah dan meninggalkan jual beli saat diseru shalat Jumat terdapat dalam surat ...', options: ['QS. Al-Fatihah ayat 1', 'QS. Al-Jumu’ah ayat 9', 'QS. Adh-Dhuha ayat 3', 'QS. Al-Ahqaf ayat 35'], answerIndex: 1, explanation: 'Allah berfirman dalam QS. Al-Jumu’ah ayat 9 untuk bersegera mengingat Allah dan meninggalkan jual beli saat panggilan shalat Jumat.' },
+        { id: 'is_8', type: 'pg', bab: 'Shalat Jumat', question: 'Saat memasuki masjid kita disunnahkan mendahulukan kaki kanan dan membaca doa masuk masjid yang berbunyi ...', options: ['Allahummaghfirli dzunubi', 'Allahummaftahli abwaba rahmatik', 'Allahumma inni as-aluka min fadhlika', 'Allahumma barik lana fima razaqtana'], answerIndex: 1, explanation: 'Doa masuk masjid: "Allahummaftahli abwaba rahmatik" (Ya Allah, bukalah pintu-pintu rahmat-Mu untukku).' },
+        { id: 'is_9', type: 'pg', bab: 'Shalat Jumat', question: 'Sebelum duduk di dalam masjid saat shalat Jumat, kita dianjurkan melaksanakan shalat sunnah ... sebanyak 2 rakaat.', options: ['Tahiyatul masjid', 'Witir', 'Idul Fitri', 'Istisqa'], answerIndex: 0, explanation: 'Sebelum duduk di masjid, kita melaksanakan shalat sunnah tahiyatul masjid 2 rakaat untuk menghormati masjid.' },
+        { id: 'is_10', type: 'pg', bab: 'Shalat Dhuha', question: 'Shalat Dhuha dapat dikerjakan pada hari ...', options: ['Senin saja', 'Jumat saja', 'Sabtu dan Minggu saja', 'Setiap hari'], answerIndex: 3, explanation: 'Shalat Dhuha adalah shalat sunnah yang dapat dikerjakan setiap hari pada waktu pagi.' },
+        { id: 'is_11', type: 'pg', bab: 'Shalat Dhuha', question: 'Manakah di bawah ini waktu yang diperbolehkan untuk menunaikan shalat Dhuha?', options: ['04.30 WIB (Subuh)', '07.00 WIB (Pagi hari)', '12.30 WIB (Dzuhur)', '20.00 WIB (Isya)'], answerIndex: 1, explanation: 'Waktu shalat Dhuha dimulai saat matahari mulai naik sekitar pukul 06.00 sampai sebelum waktu Dzuhur.' },
+        { id: 'is_12', type: 'pg', bab: 'Shalat Dhuha', question: 'Shalat Dhuha paling sedikit dapat dikerjakan berapa rakaat?', options: ['1 rakaat', '2 rakaat', '3 rakaat', '12 rakaat'], answerIndex: 1, explanation: 'Jumlah rakaat shalat Dhuha minimal 2 rakaat dan paling banyak 12 rakaat.' },
+        { id: 'is_13', type: 'pg', bab: 'Shalat Dhuha', question: 'Shalat Dhuha paling banyak dapat dikerjakan hingga ... rakaat.', options: ['4 rakaat', '8 rakaat', '11 rakaat', '12 rakaat'], answerIndex: 3, explanation: 'Shalat Dhuha paling banyak dikerjakan 12 rakaat, dengan keutamaan dibangunkan istana dari emas di surga (HR. Tirmidzi).' },
+        { id: 'is_14', type: 'pg', bab: 'Shalat Dhuha', question: 'Surat pendek yang dianjurkan untuk dibaca ketika melaksanakan shalat Dhuha antara lain ...', options: ['An-Nas', 'Al-Baqarah', 'Adh-Dhuha', 'Al-Kafirun saja'], answerIndex: 2, explanation: 'Salah satu surat yang dianjurkan dibaca saat shalat Dhuha adalah QS. Adh-Dhuha (dan Asy-Syams).' },
+        { id: 'is_15', type: 'pg', bab: 'Shalat Dhuha', question: 'Hukum mengerjakan shalat Dhuha adalah ...', options: ['Wajib ‘ain', 'Sunnah', 'Haram', 'Makruh'], answerIndex: 1, explanation: 'Shalat Dhuha adalah shalat sunnah yang sangat dianjurkan dan sangat disukai Rasulullah SAW.' },
+        { id: 'is_16', type: 'pg', bab: 'Shalat Dhuha', question: 'Bagaimana tata cara gerakan dan bacaan dalam melaksanakan shalat Dhuha?', options: ['Harus membaca doa qunut', 'Seperti shalat Jumat yang harus ada khutbahnya', 'Bacaan dan gerakannya sama seperti shalat Subuh (2 rakaat salam)', 'Bilangan rakaatnya harus ganjil'], answerIndex: 2, explanation: 'Tata cara shalat Dhuha dilakukan dua rakaat salam dengan bacaan dan gerakan seperti shalat sunnah 2 rakaat biasa.' },
+        { id: 'is_17', type: 'pg', bab: 'Shalat Dhuha', question: 'Di bawah ini merupakan keutamaan mengerjakan shalat Dhuha, KECUALI ...', options: ['Dicukupkan rezeki dan urusannya', 'Menghapus dosa-dosa kecil', 'Memiliki pintu khusus di surga', 'Mendapatkan rasa malas dan capek'], answerIndex: 3, explanation: 'Keutamaan Dhuha antara lain pengganti sedekah 360 sendi, dicukupkan rezeki, pengampun dosa kecil, dan pintu khusus di surga.' },
+        { id: 'is_18', type: 'pg', bab: 'Shalat Dhuha', question: 'Tubuh manusia memiliki 360 persendian yang setiap hari butuh disedekahi. Sedekah seluruh persendian itu dapat diganti dengan melaksanakan ...', options: ['Shalat Dhuha minimal 2 rakaat', 'Tidur siang selama 2 jam', 'Bermain bola di sore hari', 'Membaca buku komik'], answerIndex: 0, explanation: 'Hadis HR. Muslim menyebutkan sedekah bagi setiap persendian tubuh dapat diganti dengan 2 rakaat shalat Dhuha.' },
+        // Isian Ibadah Syariah
+        { id: 'is_19', type: 'isian', bab: 'Shalat Jumat', question: 'Orang yang bertugas menyampaikan khutbah pada pelaksanaan shalat Jumat disebut ...', displayAnswer: 'Khatib', acceptedAnswers: ['khatib', 'khotib'], hint: 'Diawali Kh... (K _ _ _ _ _).', explanation: 'Khatib adalah orang yang menyampaikan khutbah Jumat.' },
+        { id: 'is_20', type: 'isian', bab: 'Shalat Jumat', question: 'Orang yang bertugas mengumandangkan adzan di masjid sebelum khutbah Jumat disebut ...', displayAnswer: 'Muadzin', acceptedAnswers: ['muadzin', 'muazin', 'muajin'], hint: 'Huruf depannya M (M _ _ _ _ _ _).', explanation: 'Muadzin adalah orang yang mengumandangkan adzan.' },
+        { id: 'is_21', type: 'isian', bab: 'Shalat Jumat', question: 'Saat masuk masjid kita mendahulukan kaki kanan, sedangkan saat keluar masjid kita mendahulukan kaki ...', displayAnswer: 'Kiri', acceptedAnswers: ['kiri', 'kaki kiri'], hint: 'Kebalikan dari kanan.', explanation: 'Masuk masjid mendahulukan kaki kanan, keluar masjid mendahulukan kaki kiri sambil membaca doa keluar masjid.' },
+        { id: 'is_22', type: 'isian', bab: 'Shalat Jumat', question: 'Ketika khatib mengucapkan salam di atas mimbar, makmum menjawab salam tersebut di dalam ...', displayAnswer: 'Hati', acceptedAnswers: ['hati', 'dalam hati'], hint: 'Tanpa bersuara keras (H _ _ _).', explanation: 'Saat khatib memberi salam atau berdoa, makmum menjawab dan mengaminkan di dalam hati tanpa suara.' },
+        { id: 'is_23', type: 'isian', bab: 'Shalat Jumat', question: 'Shalat Jumat dilaksanakan secara ... di masjid, tidak boleh dikerjakan sendirian di rumah.', displayAnswer: 'Berjamaah', acceptedAnswers: ['berjamaah', 'jamaah', 'berjama’ah'], hint: 'Bersama-sama dipimpin seorang imam (B _ _ _ _ _ _ _ _).', explanation: 'Syarat pelaksanaan shalat Jumat adalah dikerjakan secara berjamaah.' },
+        { id: 'is_24', type: 'isian', bab: 'Shalat Dhuha', question: 'Secara bahasa, kata "Dhuha" artinya waktu ...', displayAnswer: 'Pagi (waktu pagi)', acceptedAnswers: ['pagi', 'waktu pagi', 'pagi hari'], hint: 'Waktu matahari mulai naik sebelum siang.', explanation: 'Secara bahasa Dhuha artinya waktu pagi.' },
+        { id: 'is_25', type: 'isian', bab: 'Shalat Dhuha', question: 'Shalat Dhuha dikerjakan mulai sekitar pukul 06.00 pagi hingga menjelang waktu shalat ...', displayAnswer: 'Dzuhur', acceptedAnswers: ['dzuhur', 'zuhur', 'dhuhur'], hint: 'Shalat wajib di tengah hari.', explanation: 'Batas akhir waktu shalat Dhuha adalah sebelum masuk waktu Dzuhur.' },
+        { id: 'is_26', type: 'isian', bab: 'Shalat Dhuha', question: 'Setiap 2 rakaat shalat Dhuha diakhiri dengan ... kali salam.', displayAnswer: '1 (Satu)', acceptedAnswers: ['1', 'satu', 'sekali', '1 kali'], hint: 'Jumlah salam untuk 2 rakaat.', explanation: 'Shalat Dhuha dikerjakan setiap 2 rakaat dengan 1 kali salam.' },
+        { id: 'is_27', type: 'isian', bab: 'Shalat Dhuha', question: 'Sebelum menunaikan shalat Dhuha maupun shalat lainnya, kita harus dalam keadaan ... dari hadas (berwudhu).', displayAnswer: 'Suci', acceptedAnswers: ['suci', 'bersih', 'suci dari hadas', 'berwudhu', 'wudhu'], hint: 'Bersih dari hadas besar dan kecil (S _ _ _).', explanation: 'Syarat sah shalat adalah suci dari hadas dan najis.' },
+        { id: 'is_28', type: 'isian', bab: 'Shalat Dhuha', question: 'Shalat Dhuha dikenal juga sebagai shalat orang-orang yang bertaubat atau disebut shalat ...', displayAnswer: 'Awwabin', acceptedAnswers: ['awwabin', 'awabin', 'shalat awwabin'], hint: 'Diawali Aww... (A _ _ _ _ _ _).', explanation: 'Shalat Dhuha disebut juga shalat Awwabin (shalat orang-orang yang kembali/bertaubat kepada Allah).' },
+        { id: 'is_29', type: 'isian', bab: 'Shalat Dhuha', question: 'Dalam setiap rakaat shalat, surat Al-Qur’an yang wajib dibaca adalah surat ...', displayAnswer: 'Al-Fatihah', acceptedAnswers: ['al fatihah', 'alfatihah', 'al-fatihah', 'fatihah'], hint: 'Surat pembuka Al-Qur’an.', explanation: 'Surat Al-Fatihah wajib dibaca pada setiap rakaat shalat.' },
+        { id: 'is_30', type: 'isian', bab: 'Shalat Dhuha', question: 'Di surga nanti terdapat pintu khusus bagi orang yang rajin mengerjakan shalat Dhuha, yang dinamakan pintu ...', displayAnswer: 'Dhuha', acceptedAnswers: ['dhuha', 'duha', 'pintu dhuha'], hint: 'Nama yang sama dengan shalat sunnah pagi tersebut.', explanation: 'HR. Thabrani menyebutkan di surga terdapat pintu khusus bernama pintu Dhuha.' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 4: BAHASA INDONESIA (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      bindo: [
+        { id: 'bi_1', type: 'pg', bab: 'Mengenal Profesi', question: 'Kegiatan yang dilakukan seseorang untuk menghasilkan barang atau jasa dan memperoleh penghasilan disebut ...', options: ['Hobi', 'Profesi atau pekerjaan', 'Permainan', 'Liburan'], answerIndex: 1, explanation: 'Profesi atau pekerjaan adalah kegiatan yang dilakukan seseorang untuk menghasilkan barang atau jasa dan memperoleh penghasilan.' },
+        { id: 'bi_2', type: 'pg', bab: 'Mengenal Profesi', question: 'Di bawah ini kelompok profesi yang menghasilkan JASA adalah ...', options: ['Petani, nelayan, dan tukang kayu', 'Guru, dokter, dan polisi', 'Penjahit, koki, dan petani', 'Nelayan, penjahit, dan koki'], answerIndex: 1, explanation: 'Guru, dokter, polisi, dan sopir menghasilkan jasa; sedangkan petani, nelayan, penjahit, tukang kayu, dan koki menghasilkan barang.' },
+        { id: 'bi_3', type: 'pg', bab: 'Mengenal Profesi', question: 'Alat yang biasa digunakan oleh seorang dokter saat memeriksa pasien adalah ...', options: ['Cangkul dan sabit', 'Stetoskop', 'Gergaji dan palu', 'Jala dan perahu'], answerIndex: 1, explanation: 'Dokter bekerja di rumah sakit/puskesmas menggunakan stetoskop untuk memeriksa pasien.' },
+        { id: 'bi_4', type: 'pg', bab: 'Mengenal Profesi', question: 'Profesi yang bertugas membuat perabot rumah tangga dengan alat gergaji dan palu di bengkel kayu adalah ...', options: ['Penjahit', 'Tukang kayu', 'Pedagang', 'Sopir'], answerIndex: 1, explanation: 'Tukang kayu membuat perabot di bengkel kayu memakai gergaji dan palu.' },
+        { id: 'bi_5', type: 'pg', bab: 'Kalimat Aktif & Pasif', question: 'Ciri utama dari KALIMAT AKTIF adalah ...', options: ['Subjeknya dikenai pekerjaan dan memakai imbuhan di-', 'Subjeknya (pelaku) melakukan pekerjaan dan predikatnya berawalan me- atau ber-', 'Objeknya selalu berada di paling depan kalimat', 'Selalu diakhiri tanda tanya'], answerIndex: 1, explanation: 'Kalimat aktif subjeknya melakukan sesuatu dan kata kerjanya biasanya berawalan me- atau ber-.' },
+        { id: 'bi_6', type: 'pg', bab: 'Kalimat Aktif & Pasif', question: 'Manakah di bawah ini yang merupakan contoh KALIMAT PASIF?', options: ['Petani mencangkul tanah di sawah.', 'Dokter menyuntik pasien dengan hati-hati.', 'Ikan dijual oleh pedagang di pasar.', 'Nadia membeli buku tulis baru.'], answerIndex: 2, explanation: '"Ikan dijual oleh pedagang di pasar" adalah kalimat pasif karena subjek (Ikan) dikenai pekerjaan dan predikatnya berawalan di- (dijual).' },
+        { id: 'bi_7', type: 'pg', bab: 'Kalimat Aktif & Pasif', question: 'Bentuk kalimat pasif yang benar dari kalimat aktif "Petani menanam padi." adalah ...', options: ['Padi menanam petani.', 'Padi ditanam oleh petani.', 'Petani ditanam oleh padi.', 'Menanam padi dilakukan petani.'], answerIndex: 1, explanation: 'Ubah objek (padi) ke depan, ganti awalan me- (menanam) menjadi di- (ditanam), dan letakkan pelaku di belakang: "Padi ditanam oleh petani."' },
+        { id: 'bi_8', type: 'pg', bab: 'Kalimat Aktif & Pasif', question: 'Bentuk kalimat aktif yang tepat dari kalimat pasif "Kursi dibuat oleh tukang kayu." adalah ...', options: ['Tukang kayu dibuat kursi.', 'Kursi membuat tukang kayu.', 'Tukang kayu membuat kursi.', 'Tukang kayu terbuat kursi.'], answerIndex: 2, explanation: 'Kalimat aktifnya memindahkan pelaku ke depan dan mengubah imbuhan di- menjadi me-: "Tukang kayu membuat kursi."' },
+        { id: 'bi_9', type: 'pg', bab: 'Kalimat Aktif & Pasif', question: 'Bentuk kalimat pasif yang tepat dari kalimat "Guru mengoreksi pekerjaan siswa" adalah ...', options: ['Siswa mengoreksi pekerjaan guru', 'Pekerjaan siswa dikoreksi oleh guru', 'Guru dikoreksi pekerjaan siswa', 'Pekerjaan siswa mengoreksi guru'], answerIndex: 1, explanation: 'Objek "pekerjaan siswa" pindah ke depan, "mengoreksi" menjadi "dikoreksi", sehingga menjadi: "Pekerjaan siswa dikoreksi oleh guru."' },
+        { id: 'bi_10', type: 'pg', bab: 'Poster & Jenisnya', question: 'Karya seni yang berisi gambar dan tulisan menarik di atas kertas untuk mengajak, mengimbau, atau memberi informasi disebut ...', options: ['Cerpen', 'Poster', 'Pantun', 'Denah'], answerIndex: 1, explanation: 'Poster adalah karya seni berisi gambar dan tulisan menarik di atas kertas dengan tujuan menginformasikan, mengajak, mengimbau, atau mempromosikan sesuatu.' },
+        { id: 'bi_11', type: 'pg', bab: 'Poster & Jenisnya', question: 'Berikut ini yang merupakan ciri-ciri poster yang baik adalah, KECUALI ...', options: ['Memiliki judul yang singkat, jelas, dan mudah dibaca', 'Menggunakan gambar dan warna yang sesuai serta menarik', 'Menggunakan kalimat yang sangat panjang seperti dongeng', 'Kalimatnya singkat dan mudah dipahami'], answerIndex: 2, explanation: 'Poster harus menggunakan kalimat yang singkat dan padat agar mudah dipahami pembaca, bukan kalimat panjang.' },
+        { id: 'bi_12', type: 'pg', bab: 'Poster & Jenisnya', question: 'Langkah PERTAMA yang harus dilakukan ketika kita akan membuat sebuah poster adalah ...', options: ['Memeriksa hasil akhir poster', 'Menentukan tema poster terlebih dahulu', 'Langsung mewarnai seluruh kertas', 'Memasang poster di dinding sekolah'], answerIndex: 1, explanation: 'Urutan membuat poster: (1) Menentukan tema, (2) Menentukan pesan/slogan, (3) Membuat sketsa, (4) Menambahkan gambar & warna, (5) Memeriksa hasil.' },
+        { id: 'bi_13', type: 'pg', bab: 'Poster & Jenisnya', question: 'Poster bertuliskan "AYO HEMAT LISTRIK — Matikan lampu jika tidak dipakai" termasuk jenis poster ...', options: ['Poster Niaga (Promosi)', 'Poster Hemat Energi', 'Poster Kegiatan Lomba', 'Poster Makanan'], answerIndex: 1, explanation: 'Poster hemat energi berisi ajakan menggunakan energi (listrik dan air) secara bijak.' },
+        { id: 'bi_14', type: 'pg', bab: 'Poster & Jenisnya', question: 'Poster yang bertujuan menawarkan atau mempromosikan barang dagangan seperti "Salad Buah" atau "Jus Mangga" disebut poster ...', options: ['Poster Kesehatan', 'Poster Pendidikan', 'Poster Promosi (Niaga)', 'Poster Kebersihan'], answerIndex: 2, explanation: 'Poster niaga/promosi bertujuan menawarkan atau mempromosikan barang dan jasa agar menarik minat pembeli.' },
+        { id: 'bi_15', type: 'pg', bab: 'Poster & Jenisnya', question: 'Poster yang berisi ajakan seperti "Ayo Cuci Tanganmu!" termasuk jenis poster ...', options: ['Poster Kesehatan', 'Poster Niaga', 'Poster Kegiatan', 'Poster Lalu Lintas'], answerIndex: 0, explanation: 'Poster kesehatan berisi ajakan menjaga kesehatan tubuh dan menerapkan pola hidup sehat, seperti mencuci tangan.' },
+        { id: 'bi_16', type: 'pg', bab: 'Cerita "Bertukar Apa?"', question: 'Dalam cerita fiksi "Bertukar Apa?", dua tokoh hewan yang saling bertukar makanan di hutan adalah ...', options: ['Popu si Beruang dan Lilu si Tupai', 'Kancil dan Buaya', 'Kelinci dan Kura-kura', 'Singa dan Semut'], answerIndex: 0, explanation: 'Cerita "Bertukar Apa?" mengisahkan seekor Beruang bernama Popu dan seekor Tupai lincah bernama Lilu.' },
+        { id: 'bi_17', type: 'pg', bab: 'Cerita "Bertukar Apa?"', question: 'Makanan apa yang dibawa oleh Lilu si Tupai untuk ditukarkan kepada Popu si Beruang?', options: ['Tiga sisir pisang hutan kuning', 'Kacang kenari kupas dan buah beri merah segar', 'Madu hutan dan ikan sungai', 'Wortel dan sayur bayam'], answerIndex: 1, explanation: 'Lilu membawa segenggam penuh kacang kenari kupas dalam kantong anyaman dan menambahkan buah beri merah segar.' },
+        { id: 'bi_18', type: 'pg', bab: 'Kalimat Langsung', question: 'Kalimat langsung: Ayah berkata, "Aku lelah sekali." Jika diubah menjadi kalimat TIDAK LANGSUNG yang benar adalah ...', options: ['Ayah berkata bahwa aku lelah sekali.', 'Ayah berkata bahwa dia (ia) lelah sekali.', 'Dia berkata, "Ayah lelah sekali."', 'Lelah sekali kata Ayah.'], answerIndex: 1, explanation: 'Pada kalimat tidak langsung, tanda petik dihilangkan dan kata ganti "aku" berubah menjadi "dia/ia".' },
+        // Isian Bahasa Indonesia
+        { id: 'bi_19', type: 'isian', bab: 'Mengenal Profesi', question: 'Profesi yang bertugas menangkap ikan di laut dengan alat jala dan perahu adalah ...', displayAnswer: 'Nelayan', acceptedAnswers: ['nelayan'], hint: 'Huruf depannya N (N _ _ _ _ _ _).', explanation: 'Nelayan bekerja di laut menangkap ikan menggunakan perahu dan jala.' },
+        { id: 'bi_20', type: 'isian', bab: 'Mengenal Profesi', question: 'Pedagang menjual barang kepada pembeli di pasar menggunakan alat hitung kalkulator dan alat ukur berat berupa ...', displayAnswer: 'Timbangan', acceptedAnswers: ['timbangan'], hint: 'Alat untuk menimbang berat buah atau sayur (T _ _ _ _ _ _ _ _).', explanation: 'Pedagang menggunakan timbangan dan kalkulator saat melayani pembeli.' },
+        { id: 'bi_21', type: 'isian', bab: 'Kalimat Aktif & Pasif', question: 'Kata kerja (predikat) pada kalimat aktif biasanya diawali imbuhan ber- atau imbuhan ...', displayAnswer: 'me-', acceptedAnswers: ['me', 'me-', 'awalan me', 'imbuhan me'], hint: 'Contohnya: menanam, memasak, membeli.', explanation: 'Kalimat aktif umumnya menggunakan kata kerja berawalan me- atau ber-.' },
+        { id: 'bi_22', type: 'isian', bab: 'Kalimat Aktif & Pasif', question: 'Kata kerja (predikat) pada kalimat pasif biasanya diawali imbuhan ter- atau imbuhan ...', displayAnswer: 'di-', acceptedAnswers: ['di', 'di-', 'awalan di', 'imbuhan di'], hint: 'Contohnya: ditanam, dimasak, dibeli.', explanation: 'Kalimat pasif umumnya menggunakan kata kerja berawalan di- atau ter-.' },
+        { id: 'bi_23', type: 'isian', bab: 'Kalimat Aktif & Pasif', question: 'Ubahlah ke kalimat pasif: "Kucing menangkap tikus." -> "Tikus ... oleh kucing."', displayAnswer: 'ditangkap', acceptedAnswers: ['ditangkap'], hint: 'Ganti awalan me- pada kata menangkap menjadi di-.', explanation: 'Kalimat pasifnya: "Tikus ditangkap oleh kucing."' },
+        { id: 'bi_24', type: 'isian', bab: 'Kalimat Aktif & Pasif', question: 'Ubahlah ke kalimat pasif: "Ibu membayar belanjaan." -> "Belanjaan ... oleh ibu."', displayAnswer: 'dibayar', acceptedAnswers: ['dibayar'], hint: 'Ganti awalan mem- pada kata membayar menjadi di-.', explanation: 'Kalimat pasifnya: "Belanjaan dibayar oleh ibu."' },
+        { id: 'bi_25', type: 'isian', bab: 'Poster & Jenisnya', question: 'Tanda baca yang tepat untuk mengakhiri kalimat ajakan atau larangan pada poster (contoh: "Buanglah sampah pada tempatnya...") adalah tanda ...', displayAnswer: 'Seru (!)', acceptedAnswers: ['seru', 'tanda seru', '!'], hint: 'Bentuk tandanya seperti garis tegak dengan titik di bawah (!).', explanation: 'Kalimat ajakan, perintah, atau larangan pada poster diakhiri dengan tanda seru (!).' },
+        { id: 'bi_26', type: 'isian', bab: 'Poster & Jenisnya', question: 'Poster yang menginformasikan jadwal acara lomba, pentas seni, atau acara sekolah disebut poster ...', displayAnswer: 'Kegiatan', acceptedAnswers: ['kegiatan', 'poster kegiatan'], hint: 'Huruf depannya K (K _ _ _ _ _ _ _).', explanation: 'Poster kegiatan berisi informasi tentang acara seperti lomba atau pentas seni.' },
+        { id: 'bi_27', type: 'isian', bab: 'Poster & Jenisnya', question: 'Poster bertuliskan "Jaga Bumi Tetap Asri" dan "Ayo Tanam Pohon" termasuk jenis poster ...', displayAnswer: 'Lingkungan', acceptedAnswers: ['lingkungan', 'poster lingkungan'], hint: 'Berkaitan dengan alam, pohon, dan bumi (L _ _ _ _ _ _ _ _ _).', explanation: 'Poster lingkungan berisi ajakan menjaga alam, merawat tumbuhan, dan melindungi lingkungan.' },
+        { id: 'bi_28', type: 'isian', bab: 'Kalimat Langsung', question: 'Huruf pertama di dalam tanda petik pada kalimat langsung harus selalu ditulis menggunakan huruf ...', displayAnswer: 'Kapital (besar)', acceptedAnswers: ['kapital', 'huruf kapital', 'besar', 'huruf besar'], hint: 'Kebalikan dari huruf kecil (K _ _ _ _ _ _).', explanation: 'Setiap huruf pertama di dalam tanda petik kalimat langsung diawali huruf kapital.' },
+        { id: 'bi_29', type: 'isian', bab: 'Cerita "Bertukar Apa?"', question: 'Dalam cerita "Bertukar Apa?", nama seekor Beruang besar yang membawa 3 sisir pisang hutan adalah ...', displayAnswer: 'Popu', acceptedAnswers: ['popu'], hint: 'Terdiri dari 4 huruf, diawali P (P _ _ _).', explanation: 'Beruang besar dalam cerita tersebut bernama Popu, sedangkan tupainya bernama Lilu.' },
+        { id: 'bi_30', type: 'isian', bab: 'Cerita "Bertukar Apa?"', question: 'Kegiatan saling menukar barang secara langsung antara Popu (pisang) dan Lilu (kacang kenari & beri) tanpa uang disebut ...', displayAnswer: 'Barter (bertukar barang)', acceptedAnswers: ['barter', 'tukar', 'bertukar', 'bertukar barang', 'tukar menukar'], hint: 'Istilah menukar barang dengan barang (B _ _ _ _ _).', explanation: 'Popu dan Lilu bertukar makanan (pisang ditukar dengan kacang kenari dan buah beri).' }
+      ]
+    };
+
+    const ALL_QUESTIONS = Object.values(QUESTION_BANKS).flat();
+
+    // =========================================================================
+    // 3. STORAGE & STATE
     // =========================================================================
     const KEYS = {
       HISTORY: 'sdmica_aqidah3_history_v1',
@@ -1697,23 +1048,28 @@
       STUDENT_PREF: 'sdmica_aqidah3_student_v1'
     };
 
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyrAyPRgmBqdqfZRbx9J8SOIo4q72c0ux3zIa1lJk5Qy7ONwI1o7MVWzDGuUWTwyIlSnA/exec';
+
     const state = {
       soundEnabled: true,
+      selectedSubjectId: 'aqidah',
+      orderMode: 'mixed', // 'mixed' | 'grouped'
       selectedAvatar: '🤖',
       studentName: '',
       studentClass: '3 SD Muhammadiyah 1 Candi',
       mode: 'full', // 'full' | 'wrong'
       activeQuestions: [],
       currentIndex: 0,
-      answers: {},       // qId -> number (PG index) or string (Isian)
-      flags: {},         // qId -> boolean
-      hintsUsed: {},     // qId -> boolean
-      practiceChecked: {}, // qId -> boolean
+      answers: {},
+      flags: {},
+      hintsUsed: {},
+      practiceChecked: {},
       startTime: null,
       elapsedSeconds: 0,
       timerInterval: null,
       lastAttempt: null,
       parentUnlocked: false,
+      parentSubjectFilter: 'all',
       currentParentTab: 'overview'
     };
 
@@ -1721,18 +1077,12 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      } catch (e) { return fallback; }
     }
 
     function saveJSON(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
-
-    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyrAyPRgmBqdqfZRbx9J8SOIo4q72c0ux3zIa1lJk5Qy7ONwI1o7MVWzDGuUWTwyIlSnA/exec';
 
     function getParentConfig() {
       const saved = loadJSON(KEYS.PARENT_CFG, {});
@@ -1747,8 +1097,60 @@
       return cfg;
     }
 
+    function getSubjectMeta(subjectId) {
+      return SUBJECTS.find(s => s.id === subjectId) || SUBJECTS[0];
+    }
+
+    function findCanonicalQuestion(qId) {
+      const strId = typeof qId === 'number' ? `aq_${qId}` : String(qId);
+      return ALL_QUESTIONS.find(x => x.id === strId);
+    }
+
+    function normalizeWrongBankItem(w) {
+      const normId = typeof w.id === 'number' ? `aq_${w.id}` : String(w.id);
+      const q = findCanonicalQuestion(normId);
+      let subjectId = w.subjectId;
+      if (!subjectId && normId.includes('_')) {
+        const prefix = normId.split('_')[0];
+        if (prefix === 'aq') subjectId = 'aqidah';
+        else if (prefix === 'pp') subjectId = 'pancasila';
+        else if (prefix === 'is') subjectId = 'ibadah';
+        else if (prefix === 'bi') subjectId = 'bindo';
+      }
+      return {
+        ...w,
+        id: normId,
+        subjectId: subjectId || 'aqidah',
+        subjectName: w.subjectName || getSubjectMeta(subjectId || 'aqidah').name,
+        question: w.question || (q ? q.question : `Soal ${normId}`)
+      };
+    }
+
     // =========================================================================
-    // 3. WEB AUDIO SOUND ENGINE (Offline Friendly, Zero Dependencies)
+    // 4. FISHER-YATES SHUFFLER (ACAK SOAL + ACAK OPSI A/B/C/D)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneWithShuffledOptions(q) {
+      if (q.type !== 'pg') return { ...q };
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answerIndex }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...q,
+        options: shuffled.map(o => o.text),
+        answerIndex: shuffled.findIndex(o => o.isCorrect)
+      };
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO SOUND ENGINE
     // =========================================================================
     let audioCtx = null;
     function ensureAudio() {
@@ -1795,8 +1197,7 @@
         playTone(300, 0.14, 'sine', 0.14, 0);
         playTone(240, 0.2, 'sine', 0.13, 0.11);
       } else if (kind === 'fanfare') {
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((n, i) => playTone(n, 0.24, 'triangle', 0.18, i * 0.1));
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.24, 'triangle', 0.18, i * 0.1));
         playTone(1046.5, 0.45, 'sine', 0.16, 0.42);
       }
     }
@@ -1808,7 +1209,7 @@
     }
 
     // =========================================================================
-    // 4. CONFETTI ENGINE (Custom Canvas)
+    // 6. CONFETTI ENGINE
     // =========================================================================
     function launchConfetti(count = 130) {
       const canvas = document.getElementById('confetti-canvas');
@@ -1827,34 +1228,24 @@
         vRot: (Math.random() - 0.5) * 0.2,
         color: colors[Math.floor(Math.random() * colors.length)]
       }));
-
       let frames = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.05;
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.rot += p.vRot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
         });
         frames++;
-        if (frames < 185) {
-          requestAnimationFrame(draw);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        if (frames < 185) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       requestAnimationFrame(draw);
     }
 
     // =========================================================================
-    // 5. ANSWER GRADING & TEXT NORMALIZATION
+    // 7. GRADING & TEXT NORMALIZATION
     // =========================================================================
     function normalizeText(str) {
       return String(str || '')
@@ -1866,16 +1257,14 @@
 
     function stripHonorifics(norm) {
       return norm
-        .replace(/^(nabi|rasul|sifat|surat|qs)\s+/g, '')
+        .replace(/^(nabi|rasul|sifat|surat|qs|poster|tanda|huruf|shalat|sila)\s+/g, '')
         .replace(/\s+(a\s*s|as|s\s*a\s*w|saw)$/g, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
     function isAnswerCorrect(question, userAnswer) {
-      if (question.type === 'pg') {
-        return userAnswer === question.answerIndex;
-      }
+      if (question.type === 'pg') return userAnswer === question.answerIndex;
       const norm = normalizeText(userAnswer);
       if (!norm) return false;
       const stripped = stripHonorifics(norm);
@@ -1904,7 +1293,7 @@
     }
 
     // =========================================================================
-    // 6. VIEW SWITCHING & HOME SCREEN
+    // 8. HOME & NAVIGATION
     // =========================================================================
     function showView(viewId) {
       ['view-home', 'view-quiz', 'view-results', 'view-parent'].forEach(id => {
@@ -1916,8 +1305,47 @@
     function goHome() {
       stopTimer();
       playSFX('nav');
+      renderSubjectGrid();
       refreshHomeButtons();
       showView('view-home');
+    }
+
+    function renderSubjectGrid() {
+      const grid = document.getElementById('subject-grid');
+      const wrongBank = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const wrongCount = [...new Set(wrongBank.filter(w => w.subjectId === sub.id).map(w => w.id))].length;
+        const selected = state.selectedSubjectId === sub.id;
+        return `
+          <button type="button" class="subject-card ${selected ? 'selected' : ''}" onclick="selectSubject('${sub.id}')">
+            <div class="subject-icon">${sub.icon}</div>
+            <div>
+              <div class="subject-name">${escapeHTML(sub.name)}</div>
+              <div class="subject-meta">${escapeHTML(sub.schedule)}</div>
+              <div class="subject-meta" style="color:${wrongCount ? '#d97706' : 'var(--primary-dark)'};">
+                ${wrongCount ? `🔁 ${wrongCount} soal perlu diulang` : '🎲 30 Bank Soal Siap'}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubject(subjectId) {
+      playSFX('pop');
+      state.selectedSubjectId = subjectId;
+      renderSubjectGrid();
+      refreshHomeButtons();
+      const meta = getSubjectMeta(subjectId);
+      document.getElementById('mascot-greeting').textContent =
+        `"Siap berlatih ${meta.name}! Soalnya sudah Micaro acak supaya kamu makin jago!" ${meta.icon}✨`;
+    }
+
+    function selectOrderMode(btn) {
+      playSFX('pop');
+      document.querySelectorAll('#shuffle-mode-row .mode-pill').forEach(p => p.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.orderMode = btn.dataset.order;
     }
 
     function selectAvatar(btn) {
@@ -1933,8 +1361,8 @@
     }
 
     function refreshHomeButtons() {
-      const wrongIds = loadJSON(KEYS.WRONG_BANK, []).map(w => w.id);
-      const uniqueIds = [...new Set(wrongIds)];
+      const wrongBank = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+      const uniqueIds = [...new Set(wrongBank.filter(w => w.subjectId === state.selectedSubjectId).map(w => w.id))];
       const btnWrong = document.getElementById('btn-retry-wrong-home');
       document.getElementById('wrong-count-home').textContent = uniqueIds.length;
       btnWrong.classList.toggle('hidden', uniqueIds.length === 0);
@@ -1947,11 +1375,11 @@
       el.className = 'toast';
       el.textContent = msg;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 3200);
     }
 
     // =========================================================================
-    // 7. QUIZ ENGINE
+    // 9. QUIZ ENGINE (RANDOMIZED POOL + SHUFFLED OPTIONS)
     // =========================================================================
     function startQuiz(mode) {
       ensureAudio();
@@ -1970,21 +1398,31 @@
       saveJSON(KEYS.STUDENT_PREF, {
         name: nameVal,
         className: classVal,
-        avatar: state.selectedAvatar
+        avatar: state.selectedAvatar,
+        subjectId: state.selectedSubjectId,
+        orderMode: state.orderMode
       });
 
+      const subMeta = getSubjectMeta(state.selectedSubjectId);
+      const bank = QUESTION_BANKS[state.selectedSubjectId] || QUESTION_BANKS.aqidah;
       state.mode = mode;
+
       if (mode === 'wrong') {
-        const wrongBank = loadJSON(KEYS.WRONG_BANK, []);
-        const wrongIds = [...new Set(wrongBank.map(w => w.id))];
-        const subset = QUESTIONS.filter(q => wrongIds.includes(q.id));
+        const wrongBank = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+        const wrongIds = [...new Set(wrongBank.filter(w => w.subjectId === state.selectedSubjectId).map(w => w.id))];
+        const subset = bank.filter(q => wrongIds.includes(q.id));
         if (!subset.length) {
-          showToast('Tidak ada soal salah! Semua sudah dikuasai! 🎉');
+          showToast(`Semua soal ${subMeta.name} sudah dikuasai! 🎉`);
           return;
         }
-        state.activeQuestions = subset;
+        state.activeQuestions = shuffleArray(subset).map(cloneWithShuffledOptions);
       } else {
-        state.activeQuestions = [...QUESTIONS];
+        const pgPool = shuffleArray(bank.filter(q => q.type === 'pg')).slice(0, 15);
+        const isianPool = shuffleArray(bank.filter(q => q.type === 'isian')).slice(0, 10);
+        const combined = state.orderMode === 'mixed'
+          ? shuffleArray([...pgPool, ...isianPool])
+          : [...pgPool, ...isianPool];
+        state.activeQuestions = combined.map(cloneWithShuffledOptions);
       }
 
       state.currentIndex = 0;
@@ -1997,9 +1435,10 @@
 
       document.getElementById('hud-avatar').textContent = state.selectedAvatar;
       document.getElementById('hud-student').textContent = `${state.studentName} • ${state.studentClass}`;
+      document.getElementById('hud-subject-badge').textContent = `${subMeta.icon} ${subMeta.name}`;
       document.getElementById('hud-mode-badge').textContent = mode === 'wrong'
         ? '🔁 Latihan Soal Salah'
-        : '🎯 Kuis Lengkap (25 Soal)';
+        : (state.orderMode === 'mixed' ? '🎲 Acak Campur (25 Soal)' : '📋 Kuis Acak (25 Soal)');
 
       startTimer();
       showView('view-quiz');
@@ -2011,19 +1450,14 @@
       const el = document.getElementById('hud-timer');
       const update = () => {
         state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
-        const m = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, '0');
-        const s = String(state.elapsedSeconds % 60).padStart(2, '0');
-        el.textContent = `⏱️ ${m}:${s}`;
+        el.textContent = `⏱️ ${formatDuration(state.elapsedSeconds)}`;
       };
       update();
       state.timerInterval = setInterval(update, 1000);
     }
 
     function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
     }
 
     function formatDuration(sec) {
@@ -2078,13 +1512,8 @@
 
       document.getElementById('q-num-badge').textContent = `Soal ${state.currentIndex + 1} / ${total}`;
       const typeBadge = document.getElementById('q-type-badge');
-      if (q.type === 'pg') {
-        typeBadge.textContent = 'Pilihan Ganda';
-        typeBadge.className = 'tag tag-pg';
-      } else {
-        typeBadge.textContent = 'Isian Singkat';
-        typeBadge.className = 'tag tag-isian';
-      }
+      typeBadge.textContent = q.type === 'pg' ? 'Pilihan Ganda' : 'Isian Singkat';
+      typeBadge.className = q.type === 'pg' ? 'tag tag-pg' : 'tag tag-isian';
       document.getElementById('q-topic-badge').textContent = q.bab;
       document.getElementById('q-text').textContent = q.question;
 
@@ -2093,7 +1522,6 @@
       flagBtn.classList.toggle('flagged', isFlagged);
       flagBtn.textContent = isFlagged ? '★ Ditandai Ragu' : '☆ Tandai Ragu';
 
-      // Render PG or Isian
       const pgContainer = document.getElementById('pg-container');
       const isianContainer = document.getElementById('isian-container');
 
@@ -2107,18 +1535,16 @@
           btn.type = 'button';
           btn.className = 'option-card';
           if (state.answers[q.id] === idx) btn.classList.add('selected');
-
           if (state.mode === 'wrong' && state.practiceChecked[q.id]) {
             if (idx === q.answerIndex) btn.classList.add('correct-state');
             else if (state.answers[q.id] === idx) btn.classList.add('wrong-state');
           }
-
           btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${escapeHTML(opt)}</span>`;
           btn.onclick = () => {
             if (state.mode === 'wrong' && state.practiceChecked[q.id]) return;
             playSFX('pop');
             state.answers[q.id] = idx;
-            renderQuestionOptionsState();
+            document.querySelectorAll('#pg-container .option-card').forEach((b, i) => b.classList.toggle('selected', i === idx));
             updateHUD();
             renderQuestionMap();
           };
@@ -2141,7 +1567,6 @@
             else tryFinishQuiz();
           }
         };
-
         const hintBox = document.getElementById('hint-box');
         if (state.hintsUsed[q.id]) {
           hintBox.classList.remove('hidden');
@@ -2151,21 +1576,16 @@
         }
       }
 
-      // Practice mode controls
       const practiceWrap = document.getElementById('practice-action-wrap');
       const practiceFeedback = document.getElementById('practice-feedback');
       if (state.mode === 'wrong') {
         practiceWrap.classList.remove('hidden');
-        if (state.practiceChecked[q.id]) {
-          showPracticeFeedbackBox(q);
-        } else {
-          practiceFeedback.classList.add('hidden');
-        }
+        if (state.practiceChecked[q.id]) showPracticeFeedbackBox(q);
+        else practiceFeedback.classList.add('hidden');
       } else {
         practiceWrap.classList.add('hidden');
       }
 
-      // Navigation buttons
       document.getElementById('btn-prev').disabled = state.currentIndex === 0;
       const isLast = state.currentIndex === total - 1;
       document.getElementById('btn-next').classList.toggle('hidden', isLast);
@@ -2173,14 +1593,6 @@
 
       updateHUD();
       renderQuestionMap();
-    }
-
-    function renderQuestionOptionsState() {
-      const q = state.activeQuestions[state.currentIndex];
-      const buttons = document.querySelectorAll('#pg-container .option-card');
-      buttons.forEach((b, idx) => {
-        b.classList.toggle('selected', state.answers[q.id] === idx);
-      });
     }
 
     function toggleFlag() {
@@ -2204,10 +1616,7 @@
 
     function checkPracticeAnswer() {
       const q = state.activeQuestions[state.currentIndex];
-      if (!isQuestionAnswered(q)) {
-        showToast('Isi atau pilih jawabannya dulu ya! 😊');
-        return;
-      }
+      if (!isQuestionAnswered(q)) { showToast('Isi atau pilih jawabannya dulu ya! 😊'); return; }
       state.practiceChecked[q.id] = true;
       const ok = isAnswerCorrect(q, state.answers[q.id]);
       playSFX(ok ? 'correct' : 'wrong');
@@ -2239,7 +1648,6 @@
       const modal = document.getElementById('modal-confirm-submit');
       const msg = document.getElementById('confirm-submit-msg');
       const jumpBtn = document.getElementById('btn-jump-unanswered');
-
       if (unanswered.length > 0) {
         msg.innerHTML = `Masih ada <strong>${unanswered.length} soal</strong> yang belum diisi. Mau diperiksa dulu atau langsung kumpulkan?`;
         jumpBtn.classList.remove('hidden');
@@ -2253,10 +1661,7 @@
     function jumpToFirstUnanswered() {
       document.getElementById('modal-confirm-submit').classList.add('hidden');
       const idx = state.activeQuestions.findIndex(q => !isQuestionAnswered(q));
-      if (idx !== -1) {
-        state.currentIndex = idx;
-        renderQuestion('next');
-      }
+      if (idx !== -1) { state.currentIndex = idx; renderQuestion('next'); }
     }
 
     function confirmSubmitNow() {
@@ -2265,16 +1670,20 @@
     }
 
     // =========================================================================
-    // 8. FINISH QUIZ, SCORING, SAVE & SYNC
+    // 10. FINISH QUIZ & REVIEW
     // =========================================================================
     function finishQuiz() {
       stopTimer();
+      const subMeta = getSubjectMeta(state.selectedSubjectId);
 
-      const items = state.activeQuestions.map(q => {
+      const items = state.activeQuestions.map((q, idx) => {
         const rawAns = state.answers[q.id];
         const correct = isAnswerCorrect(q, rawAns);
         return {
+          num: idx + 1,
           id: q.id,
+          subjectId: state.selectedSubjectId,
+          subjectName: subMeta.name,
           type: q.type,
           bab: q.bab,
           question: q.question,
@@ -2298,6 +1707,8 @@
       const attempt = {
         id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         timestamp: new Date().toISOString(),
+        subjectId: state.selectedSubjectId,
+        subjectName: subMeta.name,
         studentName: state.studentName,
         studentClass: state.studentClass,
         avatar: state.selectedAvatar,
@@ -2316,37 +1727,41 @@
 
       state.lastAttempt = attempt;
 
-      // Save to history
       const history = loadJSON(KEYS.HISTORY, []);
       history.unshift(attempt);
-      saveJSON(KEYS.HISTORY, history.slice(0, 100));
+      saveJSON(KEYS.HISTORY, history.slice(0, 120));
 
-      // Update wrong bank for targeted practice
-      let wrongBank = loadJSON(KEYS.WRONG_BANK, []);
+      // Update per-subject Wrong Bank
+      let wrongBank = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+      const otherSubjectWrong = wrongBank.filter(w => w.subjectId !== state.selectedSubjectId);
+      let currentSubjectWrong = wrongBank.filter(w => w.subjectId === state.selectedSubjectId);
+
       if (state.mode === 'full') {
-        wrongBank = wrongItems.map(w => ({
-          ...w,
-          lastAttemptAt: attempt.timestamp,
-          studentName: attempt.studentName
-        }));
-      } else {
-        // In practice mode: remove questions answered correctly, keep still-wrong ones
-        const masteredIds = items.filter(i => i.correct).map(i => i.id);
-        wrongBank = wrongBank.filter(w => !masteredIds.includes(w.id));
+        // Keep previously wrong questions only if they weren't tested this round OR merge newly wrong ones
+        const testedIds = new Set(items.map(i => i.id));
+        const masteredThisRound = new Set(items.filter(i => i.correct).map(i => i.id));
+        currentSubjectWrong = currentSubjectWrong.filter(w => !masteredThisRound.has(w.id));
         wrongItems.forEach(w => {
-          const idx = wrongBank.findIndex(x => x.id === w.id);
           const entry = { ...w, lastAttemptAt: attempt.timestamp, studentName: attempt.studentName };
-          if (idx >= 0) wrongBank[idx] = entry;
-          else wrongBank.push(entry);
+          const idx = currentSubjectWrong.findIndex(x => x.id === w.id);
+          if (idx >= 0) currentSubjectWrong[idx] = entry;
+          else currentSubjectWrong.push(entry);
+        });
+      } else {
+        const masteredIds = new Set(items.filter(i => i.correct).map(i => i.id));
+        currentSubjectWrong = currentSubjectWrong.filter(w => !masteredIds.has(w.id));
+        wrongItems.forEach(w => {
+          const entry = { ...w, lastAttemptAt: attempt.timestamp, studentName: attempt.studentName };
+          const idx = currentSubjectWrong.findIndex(x => x.id === w.id);
+          if (idx >= 0) currentSubjectWrong[idx] = entry;
+          else currentSubjectWrong.push(entry);
         });
       }
-      saveJSON(KEYS.WRONG_BANK, wrongBank);
+      saveJSON(KEYS.WRONG_BANK, [...currentSubjectWrong, ...otherSubjectWrong]);
 
-      // Render results
       renderResults(attempt);
       showView('view-results');
 
-      // Celebrate!
       if (score >= 60) {
         playSFX('fanfare');
         launchConfetti(score >= 85 ? 170 : 100);
@@ -2355,11 +1770,12 @@
         launchConfetti(45);
       }
 
-      // Auto-push to Cloud if configured
       pushAttemptToCloud(attempt);
     }
 
     function renderResults(attempt) {
+      const subMeta = getSubjectMeta(attempt.subjectId);
+      document.getElementById('res-subject-pill').textContent = `${subMeta.icon} ${attempt.subjectName}`;
       document.getElementById('res-score').textContent = attempt.score;
       document.getElementById('res-correct').textContent = `${attempt.correctCount}/${attempt.total}`;
       document.getElementById('res-pg').textContent = `${attempt.pgCorrect}/${attempt.pgTotal}`;
@@ -2369,22 +1785,22 @@
       const circle = document.getElementById('res-circle');
       let stars = '⭐';
       let title = `Terus Semangat, ${attempt.studentName}!`;
-      let sub = 'Yuk pelajari soal yang masih salah di bawah, pasti nanti nilai 100!';
+      let sub = 'Yuk pelajari soal yang masih salah di bawah, lalu coba soal acak lagi!';
 
       if (attempt.score >= 90) {
         stars = '🌟🌟🌟🌟🌟';
-        title = `Luar Biasa, ${attempt.studentName}! Juara Ulul Azmi!`;
+        title = `Luar Biasa, ${attempt.studentName}! Juara ${attempt.subjectName}!`;
         sub = 'Nilai kamu sangat tinggi! Pertahankan ketelitianmu saat ujian nanti ya!';
         circle.style.borderColor = '#16a34a';
       } else if (attempt.score >= 75) {
         stars = '⭐⭐⭐⭐';
         title = `Hebat Sekali, ${attempt.studentName}!`;
-        sub = 'Hasilmu sudah bagus! Ayo ulang sedikit soal yang masih keliru agar makin sempurna!';
+        sub = 'Hasilmu sudah bagus! Ayo ulang sedikit soal yang keliru biar makin mantap!';
         circle.style.borderColor = '#1d7afc';
       } else if (attempt.score >= 60) {
         stars = '⭐⭐⭐';
         title = `Bagus, ${attempt.studentName}! Sedikit Lagi!`;
-        sub = 'Kamu sudah berusaha keras. Yuk klik "Latih Ulang Soal Salah" biar makin paham!';
+        sub = 'Kamu sudah berusaha keras. Klik "Latih Ulang Soal Salah" biar makin paham!';
         circle.style.borderColor = '#ffb703';
       } else {
         stars = '⭐⭐';
@@ -2400,7 +1816,6 @@
       document.getElementById('btn-practice-wrong').classList.toggle('hidden', wrongCount === 0);
       document.getElementById('tab-only-wrong').textContent = `Yang Salah Saja (${wrongCount})`;
 
-      // Reset review filter to 'all'
       document.querySelectorAll('#review-filter-tabs .tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       renderReviewList('all');
     }
@@ -2415,22 +1830,16 @@
     function renderReviewList(filterMode) {
       const container = document.getElementById('review-list');
       const items = state.lastAttempt ? state.lastAttempt.allItems : [];
-      const filtered = items.filter(it => {
-        if (filterMode === 'wrong') return !it.correct;
-        if (filterMode === 'correct') return it.correct;
-        return true;
-      });
-
+      const filtered = items.filter(it => filterMode === 'wrong' ? !it.correct : (filterMode === 'correct' ? it.correct : true));
       if (!filtered.length) {
         container.innerHTML = `<div class="explain-box" style="text-align:center;">🎉 Tidak ada soal dalam kategori ini!</div>`;
         return;
       }
-
-      container.innerHTML = filtered.map((it, idx) => `
+      container.innerHTML = filtered.map(it => `
         <div class="review-item ${it.correct ? 'is-correct' : 'is-wrong'}">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <span class="tag ${it.type === 'pg' ? 'tag-pg' : 'tag-isian'}">
-              Soal #${it.id} • ${it.type === 'pg' ? 'Pilihan Ganda' : 'Isian Singkat'}
+              No. ${it.num || '-'} • ${it.type === 'pg' ? 'Pilihan Ganda' : 'Isian Singkat'} • ${escapeHTML(it.bab)}
             </span>
             <span class="tag" style="background:${it.correct ? 'var(--green-soft)' : 'var(--red-soft)'}; color:${it.correct ? '#166534' : '#991b1b'};">
               ${it.correct ? '✅ Benar' : '❌ Perlu Dipelajari'}
@@ -2447,20 +1856,20 @@
               Kunci Jawaban: <strong>${escapeHTML(it.correctAnswerDisplay)}</strong>
             </div>
           </div>
-          <div class="explain-box">
-            💡 <strong>Pembahasan:</strong> ${escapeHTML(it.explanation)}
-          </div>
+          <div class="explain-box">💡 <strong>Pembahasan:</strong> ${escapeHTML(it.explanation)}</div>
         </div>
       `).join('');
     }
 
     // =========================================================================
-    // 9. REMOTE SHARING & CLOUD SYNC (FOR PARENTS)
+    // 11. REMOTE SHARING & CLOUD SYNC
     // =========================================================================
     function encodeSyncPayload(attempt) {
       const compact = {
         id: attempt.id,
         ts: attempt.timestamp,
+        sub: attempt.subjectId || 'aqidah',
+        subN: attempt.subjectName || 'Aqidah Akhlaq',
         n: attempt.studentName,
         c: attempt.studentClass,
         av: attempt.avatar,
@@ -2471,13 +1880,9 @@
         pg: `${attempt.pgCorrect}/${attempt.pgTotal}`,
         is: `${attempt.isianCorrect}/${attempt.isianTotal}`,
         dur: attempt.durationSeconds,
-        w: attempt.wrongItems.map(x => ({
-          id: x.id,
-          u: x.userAnswerDisplay
-        }))
+        w: attempt.wrongItems.map(x => ({ id: x.id, u: x.userAnswerDisplay }))
       };
-      const json = JSON.stringify(compact);
-      const bytes = new TextEncoder().encode(json);
+      const bytes = new TextEncoder().encode(JSON.stringify(compact));
       let bin = '';
       bytes.forEach(b => bin += String.fromCharCode(b));
       return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -2487,14 +1892,17 @@
       const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
       const bin = atob(b64);
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      const json = new TextDecoder().decode(bytes);
-      const d = JSON.parse(json);
+      const d = JSON.parse(new TextDecoder().decode(bytes));
       const [pgC, pgT] = (d.pg || '0/15').split('/').map(Number);
       const [isC, isT] = (d.is || '0/10').split('/').map(Number);
+      const subjectId = d.sub || 'aqidah';
+      const subjectName = d.subN || getSubjectMeta(subjectId).name;
       const wrongItems = (d.w || []).map(wi => {
-        const q = QUESTIONS.find(x => x.id === wi.id);
+        const q = findCanonicalQuestion(wi.id);
         return {
-          id: wi.id,
+          id: q ? q.id : String(wi.id),
+          subjectId,
+          subjectName,
           type: q ? q.type : 'pg',
           bab: q ? q.bab : '',
           question: q ? q.question : `Soal #${wi.id}`,
@@ -2507,6 +1915,8 @@
       return {
         id: d.id,
         timestamp: d.ts,
+        subjectId,
+        subjectName,
         studentName: d.n,
         studentClass: d.c,
         avatar: d.av || '🤖',
@@ -2531,11 +1941,10 @@
 
     function buildWhatsAppText(attempt) {
       const wrongSummary = attempt.wrongItems.length
-        ? attempt.wrongItems.map(w => `• Soal #${w.id}: Jawab "${w.userAnswerDisplay}" (Kunci: ${w.correctAnswerDisplay})`).join('\n')
+        ? attempt.wrongItems.map(w => `• ${w.question.slice(0, 55)}...\n  Jawab: "${w.userAnswerDisplay}" | Kunci: ${w.correctAnswerDisplay}`).join('\n')
         : 'Tidak ada soal salah! Semua benar! 🎉';
-      const syncLink = buildSyncUrl(attempt);
       return [
-        `📊 *Laporan Kuis Aqidah Akhlaq Kelas 3*`,
+        `📊 *Laporan Kuis ${attempt.subjectName} (Kelas 3)*`,
         `👤 Nama: ${attempt.studentName} (${attempt.studentClass})`,
         `🏆 Skor: *${attempt.score}/100* (Benar ${attempt.correctCount}/${attempt.total})`,
         `📝 PG: ${attempt.pgCorrect}/${attempt.pgTotal} | Isian: ${attempt.isianCorrect}/${attempt.isianTotal}`,
@@ -2544,7 +1953,7 @@
         `❌ *Soal Perlu Dipelajari:*`,
         wrongSummary,
         ``,
-        `👨‍👩‍👧 Buka di Dasbor Orang Tua: ${syncLink}`
+        `👨‍👩‍👧 Buka di Dasbor Orang Tua: ${buildSyncUrl(attempt)}`
       ].join('\n');
     }
 
@@ -2554,38 +1963,29 @@
       const cfg = getParentConfig();
       const text = encodeURIComponent(buildWhatsAppText(state.lastAttempt));
       const phone = (cfg.whatsapp || '').replace(/\D/g, '');
-      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, '_blank');
+      window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, '_blank');
     }
 
     function copyReportLink() {
       if (!state.lastAttempt) return;
       playSFX('pop');
       const link = buildSyncUrl(state.lastAttempt);
-      navigator.clipboard?.writeText(link).then(() => {
-        showToast('Link pantau disalin! Kirimkan ke HP Orang Tua 🔗');
-      }).catch(() => {
-        prompt('Salin link pantau ini untuk Orang Tua:', link);
-      });
+      navigator.clipboard?.writeText(link).then(() => showToast('Link pantau disalin! 🔗')).catch(() => prompt('Salin link pantau ini:', link));
     }
 
     async function pushAttemptToCloud(attempt) {
       const cfg = getParentConfig();
       const statusEl = document.getElementById('cloud-sync-status');
       if (!cfg.cloudUrl) {
-        statusEl.textContent = '💾 Hasil tersimpan otomatis di perangkat ini. Klik "Kirim Laporan ke HP Orang Tua" untuk pantau jarak jauh.';
+        statusEl.textContent = '💾 Hasil tersimpan otomatis di perangkat ini.';
         return;
       }
-      statusEl.textContent = '☁️ Mengirim hasil ke Dasbor Orang Tua di Cloud...';
+      statusEl.textContent = '☁️ Mengirim hasil ke Dasbor Orang Tua (Google Sheet)...';
       try {
         const res = await fetch(cfg.cloudUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'save',
-            room: cfg.roomCode || 'KAWA-3SD',
-            attempt
-          })
+          body: JSON.stringify({ action: 'save', room: cfg.roomCode || 'KAWA-3SD', attempt })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         statusEl.textContent = '✅ Berhasil terkirim otomatis ke Akun Orang Tua (Cloud)!';
@@ -2597,7 +1997,7 @@
     async function syncFromCloud(showAlert = false) {
       const cfg = getParentConfig();
       if (!cfg.cloudUrl) {
-        if (showAlert) showToast('URL Cloud belum diatur. Atur di tab "Pantau Jarak Jauh & Akun".');
+        if (showAlert) showToast('URL Cloud belum diatur.');
         return;
       }
       try {
@@ -2614,39 +2014,49 @@
       }
     }
 
+    function normalizeAttemptRecord(a) {
+      const subjectId = a.subjectId || 'aqidah';
+      return {
+        ...a,
+        subjectId,
+        subjectName: a.subjectName || getSubjectMeta(subjectId).name,
+        wrongItems: (a.wrongItems || []).map(w => normalizeWrongBankItem({ ...w, subjectId }))
+      };
+    }
+
     function mergeAttemptsIntoLocal(incomingList) {
-      const history = loadJSON(KEYS.HISTORY, []);
+      const history = loadJSON(KEYS.HISTORY, []).map(normalizeAttemptRecord);
       const map = new Map(history.map(a => [a.id, a]));
       let added = 0;
-      incomingList.forEach(a => {
-        if (a && a.id && !map.has(a.id)) {
-          map.set(a.id, a);
+      incomingList.forEach(raw => {
+        if (raw && raw.id && !map.has(raw.id)) {
+          map.set(raw.id, normalizeAttemptRecord(raw));
           added++;
         }
       });
       const merged = Array.from(map.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
       saveJSON(KEYS.HISTORY, merged.slice(0, 150));
 
-      // Rebuild wrong bank from newest attempt if newer than existing
-      if (added > 0 && merged.length > 0 && merged[0].wrongItems) {
-        const wrongBank = merged[0].wrongItems.map(w => ({
-          ...w,
-          lastAttemptAt: merged[0].timestamp,
-          studentName: merged[0].studentName
-        }));
-        saveJSON(KEYS.WRONG_BANK, wrongBank);
+      if (added > 0) {
+        const wrongBank = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+        const byId = new Map(wrongBank.map(w => [w.id, w]));
+        merged.slice(0, 10).forEach(att => {
+          (att.wrongItems || []).forEach(w => {
+            if (!byId.has(w.id)) byId.set(w.id, { ...w, lastAttemptAt: att.timestamp, studentName: att.studentName });
+          });
+        });
+        saveJSON(KEYS.WRONG_BANK, Array.from(byId.values()));
       }
       return added;
     }
 
     // =========================================================================
-    // 10. PARENT ACCOUNT & DASHBOARD
+    // 12. PARENT DASHBOARD
     // =========================================================================
     function openParentEntry() {
       playSFX('pop');
-      if (state.parentUnlocked) {
-        openParentDashboard();
-      } else {
+      if (state.parentUnlocked) openParentDashboard();
+      else {
         document.getElementById('login-error').classList.add('hidden');
         document.getElementById('login-pin-input').value = '';
         document.getElementById('modal-parent-login').classList.remove('hidden');
@@ -2654,9 +2064,7 @@
       }
     }
 
-    function closeParentLogin() {
-      document.getElementById('modal-parent-login').classList.add('hidden');
-    }
+    function closeParentLogin() { document.getElementById('modal-parent-login').classList.add('hidden'); }
 
     function verifyParentLogin() {
       const pinInput = document.getElementById('login-pin-input').value.trim();
@@ -2681,9 +2089,27 @@
 
     function openParentDashboard() {
       showView('view-parent');
+      renderParentSubjectFilter();
       renderParentDashboard();
       const cfg = getParentConfig();
       if (cfg.cloudUrl) syncFromCloud(false);
+    }
+
+    function renderParentSubjectFilter() {
+      const container = document.getElementById('parent-subject-filter');
+      const items = [{ id: 'all', name: 'Semua Mapel', icon: '📚' }, ...SUBJECTS];
+      container.innerHTML = items.map(s => `
+        <button class="tab-btn ${state.parentSubjectFilter === s.id ? 'active' : ''}" onclick="setParentSubjectFilter('${s.id}')">
+          ${s.icon} ${escapeHTML(s.name)}
+        </button>
+      `).join('');
+    }
+
+    function setParentSubjectFilter(subId) {
+      playSFX('nav');
+      state.parentSubjectFilter = subId;
+      renderParentSubjectFilter();
+      renderParentDashboard();
     }
 
     function switchParentTab(tab) {
@@ -2697,26 +2123,29 @@
 
     function renderParentDashboard() {
       const cfg = getParentConfig();
-      const history = loadJSON(KEYS.HISTORY, []);
-      const wrongBank = loadJSON(KEYS.WRONG_BANK, []);
+      const allHistory = loadJSON(KEYS.HISTORY, []).map(normalizeAttemptRecord);
+      const allWrong = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem);
+
+      const history = state.parentSubjectFilter === 'all'
+        ? allHistory
+        : allHistory.filter(h => h.subjectId === state.parentSubjectFilter);
+      const wrongBank = state.parentSubjectFilter === 'all'
+        ? allWrong
+        : allWrong.filter(w => w.subjectId === state.parentSubjectFilter);
 
       document.getElementById('parent-account-subtitle').textContent =
         `Akun: ${cfg.name} • Ruang Pantau: ${cfg.roomCode || 'Lokal'}`;
 
-      // Fill settings inputs
       document.getElementById('p-set-name').value = cfg.name;
       document.getElementById('p-set-pin').value = cfg.pin;
       document.getElementById('p-set-wa').value = cfg.whatsapp || '';
       document.getElementById('p-set-cloud-url').value = cfg.cloudUrl || '';
       document.getElementById('p-set-room').value = cfg.roomCode || 'KAWA-3SD';
 
-      // Stats
       document.getElementById('p-total-attempts').textContent = history.length;
       const scores = history.map(h => h.score);
       document.getElementById('p-best-score').textContent = scores.length ? Math.max(...scores) : 0;
-      document.getElementById('p-avg-score').textContent = scores.length
-        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-        : 0;
+      document.getElementById('p-avg-score').textContent = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
       document.getElementById('p-wrong-bank-count').textContent = wrongBank.length;
 
       renderScoreChart(history);
@@ -2729,21 +2158,21 @@
       const container = document.getElementById('score-chart-container');
       const recent = [...history].slice(0, 8).reverse();
       if (!recent.length) {
-        container.innerHTML = `<div style="color:var(--muted); font-size:13.5px; font-weight:700;">Belum ada data latihan. Setelah anak menyelesaikan kuis, grafik nilai akan tampil di sini.</div>`;
+        container.innerHTML = `<div style="color:var(--muted); font-size:13.5px; font-weight:700;">Belum ada data latihan untuk filter mapel ini.</div>`;
         return;
       }
       container.innerHTML = `
-        <div style="display:flex; align-items:flex-end; gap:10px; height:150px; padding:12px 6px 4px; overflow-x:auto;">
+        <div style="display:flex; align-items:flex-end; gap:10px; height:155px; padding:12px 6px 4px; overflow-x:auto;">
           ${recent.map((h, i) => {
-            const barH = Math.max(14, Math.round((h.score / 100) * 110));
+            const barH = Math.max(14, Math.round((h.score / 100) * 105));
             const color = h.score >= 80 ? '#16a34a' : h.score >= 60 ? '#1d7afc' : '#f59e0b';
             const dt = new Date(h.timestamp);
-            const label = `${dt.getDate()}/${dt.getMonth() + 1}`;
+            const subIcon = getSubjectMeta(h.subjectId).icon;
             return `
-              <div style="flex:1; min-width:52px; display:flex; flex-direction:column; align-items:center; gap:4px;">
+              <div style="flex:1; min-width:58px; display:flex; flex-direction:column; align-items:center; gap:4px;">
                 <div style="font-size:12px; font-weight:800; color:var(--navy);">${h.score}</div>
-                <div style="width:100%; max-width:44px; height:${barH}px; background:${color}; border-radius:10px 10px 4px 4px; transition:height 0.4s;"></div>
-                <div style="font-size:11px; color:var(--muted); font-weight:700;">#${i + 1} (${label})</div>
+                <div style="width:100%; max-width:44px; height:${barH}px; background:${color}; border-radius:10px 10px 4px 4px;"></div>
+                <div style="font-size:11px; color:var(--muted); font-weight:700;">${subIcon} ${dt.getDate()}/${dt.getMonth() + 1}</div>
               </div>
             `;
           }).join('')}
@@ -2757,22 +2186,20 @@
         container.innerHTML = `<div style="color:var(--muted); font-size:13.5px; font-weight:700;">Menunggu percobaan kuis pertama untuk analisa per bab.</div>`;
         return;
       }
-      const items = history[0].allItems;
       const babMap = {};
-      items.forEach(it => {
-        const key = it.bab.startsWith('Bab 1') ? 'Bab 1: Nabi, Rasul & Sifatnya' : 'Bab 2: Nabi Ulul Azmi';
+      history[0].allItems.forEach(it => {
+        const key = it.bab || 'Umum';
         if (!babMap[key]) babMap[key] = { ok: 0, tot: 0 };
         babMap[key].tot++;
         if (it.correct) babMap[key].ok++;
       });
-
       container.innerHTML = Object.entries(babMap).map(([bab, stat]) => {
         const pct = Math.round((stat.ok / stat.tot) * 100);
         const col = pct >= 80 ? '#16a34a' : pct >= 60 ? '#1d7afc' : '#ef4444';
         return `
           <div style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800; margin-bottom:4px;">
-              <span>${bab}</span>
+              <span>${escapeHTML(bab)}</span>
               <span>${stat.ok}/${stat.tot} Benar (${pct}%)</span>
             </div>
             <div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
@@ -2790,20 +2217,23 @@
         container.innerHTML = `<div class="explain-box" style="text-align:center;">🎉 Tidak ada soal dengan jawaban salah saat ini!</div>`;
         return;
       }
-      container.innerHTML = items.map(w => `
-        <div class="review-item is-wrong">
-          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-            <span class="tag tag-isian">Soal #${w.id} • ${escapeHTML(w.bab || '')}</span>
-            <span style="font-size:12px; color:var(--muted); font-weight:700;">${w.studentName ? 'Siswa: ' + escapeHTML(w.studentName) : ''}</span>
+      container.innerHTML = items.map(w => {
+        const subMeta = getSubjectMeta(w.subjectId);
+        return `
+          <div class="review-item is-wrong">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="tag tag-isian">${subMeta.icon} ${escapeHTML(subMeta.name)} • ${escapeHTML(w.bab || '')}</span>
+              <span style="font-size:12px; color:var(--muted); font-weight:700;">${w.studentName ? 'Siswa: ' + escapeHTML(w.studentName) : ''}</span>
+            </div>
+            <div style="font-weight:800; color:var(--navy); margin-bottom:8px;">${escapeHTML(w.question)}</div>
+            <div class="ans-compare">
+              <div class="ans-pill yours-no">Jawaban Anak: <strong>${escapeHTML(w.userAnswerDisplay)}</strong></div>
+              <div class="ans-pill key">Kunci Jawaban: <strong>${escapeHTML(w.correctAnswerDisplay)}</strong></div>
+            </div>
+            <div class="explain-box">💡 ${escapeHTML(w.explanation)}</div>
           </div>
-          <div style="font-weight:800; color:var(--navy); margin-bottom:8px;">${escapeHTML(w.question)}</div>
-          <div class="ans-compare">
-            <div class="ans-pill yours-no">Jawaban Anak: <strong>${escapeHTML(w.userAnswerDisplay)}</strong></div>
-            <div class="ans-pill key">Kunci Jawaban: <strong>${escapeHTML(w.correctAnswerDisplay)}</strong></div>
-          </div>
-          <div class="explain-box">💡 ${escapeHTML(w.explanation)}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderParentHistoryList(history) {
@@ -2815,14 +2245,16 @@
       container.innerHTML = history.map(h => {
         const dt = new Date(h.timestamp).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
         const wrongCount = (h.wrongItems || []).length;
+        const subMeta = getSubjectMeta(h.subjectId);
         return `
           <div class="history-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
+                <span class="tag tag-pg" style="margin-bottom:4px; display:inline-block;">${subMeta.icon} ${escapeHTML(subMeta.name)}</span><br/>
                 <strong style="font-size:16px; color:var(--navy);">${h.avatar || '🤖'} ${escapeHTML(h.studentName)}</strong>
                 <span style="font-size:12.5px; color:var(--muted); font-weight:700;"> • ${escapeHTML(h.studentClass)}</span>
                 <div style="font-size:12.5px; color:var(--muted); font-weight:700; margin-top:2px;">
-                  🕒 ${dt} • Durasi ${formatDuration(h.durationSeconds || 0)} • ${h.mode === 'wrong' ? 'Latihan Soal Salah' : 'Kuis Lengkap'}
+                  🕒 ${dt} • Durasi ${formatDuration(h.durationSeconds || 0)} • ${h.mode === 'wrong' ? 'Latihan Soal Salah' : 'Kuis Acak'}
                 </div>
               </div>
               <div style="text-align:right;">
@@ -2840,8 +2272,14 @@
     }
 
     function clearWrongBank() {
-      saveJSON(KEYS.WRONG_BANK, []);
+      if (state.parentSubjectFilter === 'all') {
+        saveJSON(KEYS.WRONG_BANK, []);
+      } else {
+        const kept = loadJSON(KEYS.WRONG_BANK, []).map(normalizeWrongBankItem).filter(w => w.subjectId !== state.parentSubjectFilter);
+        saveJSON(KEYS.WRONG_BANK, kept);
+      }
       renderParentDashboard();
+      renderSubjectGrid();
       refreshHomeButtons();
       showToast('Daftar soal salah dibersihkan ✨');
     }
@@ -2851,13 +2289,8 @@
       const name = document.getElementById('p-set-name').value.trim() || 'Orang Tua';
       const pin = document.getElementById('p-set-pin').value.trim();
       const wa = document.getElementById('p-set-wa').value.trim();
-      if (pin.length < 4) {
-        showToast('PIN minimal 4 angka/karakter ya!');
-        return;
-      }
-      cfg.name = name;
-      cfg.pin = pin;
-      cfg.whatsapp = wa;
+      if (pin.length < 4) { showToast('PIN minimal 4 angka/karakter ya!'); return; }
+      cfg.name = name; cfg.pin = pin; cfg.whatsapp = wa;
       saveJSON(KEYS.PARENT_CFG, cfg);
       renderParentDashboard();
       showToast('Pengaturan Akun Orang Tua tersimpan! ✅');
@@ -2868,57 +2301,39 @@
       cfg.cloudUrl = document.getElementById('p-set-cloud-url').value.trim();
       cfg.roomCode = document.getElementById('p-set-room').value.trim() || 'KAWA-3SD';
       saveJSON(KEYS.PARENT_CFG, cfg);
-      if (!cfg.cloudUrl) {
-        showToast('URL Cloud dikosongkan (Mode Lokal aktif).');
-        return;
-      }
+      if (!cfg.cloudUrl) { showToast('URL Cloud dikosongkan.'); return; }
       await syncFromCloud(true);
     }
 
     function copyChildCloudLink() {
       const cfg = getParentConfig();
-      if (!cfg.cloudUrl) {
-        showToast('Isi dan simpan URL Web App Google Apps Script dulu ya!');
-        return;
-      }
       const base = window.location.href.split('#')[0].split('?')[0];
       const childLink = `${base}?cloud=${encodeURIComponent(cfg.cloudUrl)}&room=${encodeURIComponent(cfg.roomCode || 'KAWA-3SD')}`;
       const preview = document.getElementById('child-link-preview');
       preview.classList.remove('hidden');
       preview.textContent = childLink;
-      navigator.clipboard?.writeText(childLink).then(() => {
-        showToast('Link khusus anak disalin! Buka link ini di HP/Laptop anak 🔗');
-      }).catch(() => {});
+      navigator.clipboard?.writeText(childLink).then(() => showToast('Link khusus anak disalin! 🔗')).catch(() => {});
     }
 
     function importFromManualSync() {
       const raw = document.getElementById('p-manual-sync-input').value.trim();
       const match = raw.match(/#sync=([A-Za-z0-9\-_]+)/) || (raw.length > 20 ? [null, raw] : null);
-      if (!match) {
-        showToast('Format link pantau tidak dikenali.');
-        return;
-      }
+      if (!match) { showToast('Format link pantau tidak dikenali.'); return; }
       try {
         const attempt = decodeSyncPayload(match[1]);
         mergeAttemptsIntoLocal([attempt]);
         document.getElementById('p-manual-sync-input').value = '';
         renderParentDashboard();
-        showToast(`Berhasil impor nilai ${attempt.studentName} (Skor ${attempt.score})! 🎉`);
-      } catch (e) {
-        showToast('Link pantau rusak atau tidak lengkap.');
-      }
+        showToast(`Berhasil impor nilai ${attempt.studentName} (${attempt.subjectName}, Skor ${attempt.score})! 🎉`);
+      } catch (e) { showToast('Link pantau rusak atau tidak lengkap.'); }
     }
 
     function exportHistoryJSON() {
-      const data = {
-        exportedAt: new Date().toISOString(),
-        history: loadJSON(KEYS.HISTORY, []),
-        wrongBank: loadJSON(KEYS.WRONG_BANK, [])
-      };
+      const data = { exportedAt: new Date().toISOString(), history: loadJSON(KEYS.HISTORY, []), wrongBank: loadJSON(KEYS.WRONG_BANK, []) };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `laporan-aqidah-kelas3-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `laporan-ujian-kawa-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     }
 
@@ -2929,43 +2344,39 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          const list = Array.isArray(parsed.history) ? parsed.history : [];
-          const added = mergeAttemptsIntoLocal(list);
+          const added = mergeAttemptsIntoLocal(Array.isArray(parsed.history) ? parsed.history : []);
           renderParentDashboard();
           showToast(`Berhasil mengimpor ${added} riwayat baru! ✅`);
-        } catch (e) {
-          showToast('File JSON tidak valid.');
-        }
+        } catch (e) { showToast('File JSON tidak valid.'); }
       };
       reader.readAsText(file);
     }
 
     function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     // =========================================================================
-    // 11. INITIALIZATION & DEEP LINK HANDLING
+    // 13. INITIALIZATION
     // =========================================================================
     (function init() {
-      // Load saved student preference
       const pref = loadJSON(KEYS.STUDENT_PREF, null);
       if (pref) {
         if (pref.name) document.getElementById('input-name').value = pref.name;
         if (pref.className) document.getElementById('input-class').value = pref.className;
+        if (pref.subjectId && QUESTION_BANKS[pref.subjectId]) state.selectedSubjectId = pref.subjectId;
+        if (pref.orderMode) {
+          state.orderMode = pref.orderMode;
+          document.querySelectorAll('#shuffle-mode-row .mode-pill').forEach(p => {
+            p.classList.toggle('selected', p.dataset.order === pref.orderMode);
+          });
+        }
         if (pref.avatar) {
           state.selectedAvatar = pref.avatar;
-          document.querySelectorAll('.avatar-chip').forEach(c => {
-            c.classList.toggle('selected', c.dataset.avatar === pref.avatar);
-          });
+          document.querySelectorAll('.avatar-chip').forEach(c => c.classList.toggle('selected', c.dataset.avatar === pref.avatar));
         }
       }
 
-      // Check query params for automatic Cloud Sync link (?cloud=...&room=...)
       const params = new URLSearchParams(window.location.search);
       const cloudParam = params.get('cloud');
       const roomParam = params.get('room');
@@ -2977,19 +2388,16 @@
         showToast('☁️ Mode pantau otomatis orang tua aktif!');
       }
 
-      // Check hash for incoming remote report (#sync=...)
       if (window.location.hash.startsWith('#sync=')) {
-        const token = window.location.hash.slice(6);
         try {
-          const attempt = decodeSyncPayload(token);
+          const attempt = decodeSyncPayload(window.location.hash.slice(6));
           mergeAttemptsIntoLocal([attempt]);
           history.replaceState(null, '', window.location.pathname + window.location.search);
-          showToast(`📥 Laporan ${attempt.studentName} (Skor ${attempt.score}) diterima! Masuk Akun Orang Tua.`);
+          showToast(`📥 Laporan ${attempt.studentName} (${attempt.subjectName}) diterima!`);
           openParentEntry();
         } catch (e) {}
       }
 
-      // Keyboard navigation during quiz
       document.addEventListener('keydown', (e) => {
         if (document.getElementById('view-quiz').classList.contains('hidden')) return;
         if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
@@ -2997,11 +2405,11 @@
         if (e.key === 'ArrowLeft') navigateQuestion(-1);
       });
 
-      // Enter on PIN modal
       document.getElementById('login-pin-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') verifyParentLogin();
       });
 
+      renderSubjectGrid();
       refreshHomeButtons();
     })();
   </script>
