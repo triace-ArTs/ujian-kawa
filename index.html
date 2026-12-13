@@ -387,7 +387,7 @@
     <section id="view-home" class="card">
       <div class="hero-grid">
         <div>
-          <div class="badge-pill">📅 Ujian Kelas 3: 7–16 Desember 2026 • 4 Mapel Siap Latihan!</div>
+          <div class="badge-pill">📅 Ujian Kelas 3: 7–16 Desember 2026 • 8 Mapel Siap Latihan!</div>
           <h1 class="hero-title">Pilih Pelajaran &amp; Jadi Juara Ujian! 🚀</h1>
           <p class="hero-desc">
             Setiap mulai kuis, soal dipilih dan <strong>diacak otomatis</strong> (15 Pilihan Ganda + 10 Isian Singkat)
@@ -467,7 +467,7 @@
             <div class="mini-stat">
               <div class="mini-stat-icon" style="background:#dbeafe;">🎲</div>
               <div>
-                <div style="font-weight:800; font-size:14px;">120 Bank Soal (4 Mapel)</div>
+                <div style="font-weight:800; font-size:14px;">240 Bank Soal (8 Mapel)</div>
                 <div style="font-size:12px; color:var(--muted);">Acak 25 soal &amp; opsi A–D tiap main</div>
               </div>
             </div>
@@ -506,8 +506,8 @@
               <tr><td>Rabu, 9 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Al-Qur'an Hadits • 2. PJOK</td></tr>
               <tr><td>Kamis, 10 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Tarikh Islam • 2. Seni Budaya</td></tr>
               <tr><td>Jumat, 11 Des 2026</td><td>07.00–08.30 &amp; 09.00–10.00</td><td>1. Bahasa Arab • 2. Bahasa Inggris</td></tr>
-              <tr><td>Senin, 14 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Bahasa Jawa • 2. BTQ</td></tr>
-              <tr><td>Selasa, 15 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. Matematika • 2. Kemuhammadiyahan</td></tr>
+              <tr class="schedule-highlight"><td>Senin, 14 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. <strong>Bahasa Jawa ✅</strong> • 2. <strong>BTQ ✅</strong></td></tr>
+              <tr class="schedule-highlight"><td>Selasa, 15 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. <strong>Matematika ✅</strong> • 2. <strong>Kemuhammadiyahan ✅</strong></td></tr>
               <tr><td>Rabu, 16 Des 2026</td><td>07.00–09.00 &amp; 09.30–11.00</td><td>1. IPAS • 2. Pengayaan</td></tr>
             </tbody>
           </table>
@@ -849,7 +849,7 @@
 
   <script>
     // =========================================================================
-    // 1. DAFTAR MATA PELAJARAN (4 MAPEL SESUAI JADWAL & MATERI SD MICA KELAS 3)
+    // 1. DAFTAR MATA PELAJARAN (8 MAPEL SESUAI JADWAL & MATERI SD MICA KELAS 3)
     // =========================================================================
     const SUBJECTS = [
       {
@@ -879,6 +879,34 @@
         icon: '📖',
         schedule: 'Selasa, 8 Des • 09.30 WIB',
         desc: 'Profesi, Kalimat Aktif-Pasif, Poster, & Cerita Popu-Lilu'
+      },
+      {
+        id: 'basa_jawa',
+        name: 'Bahasa Jawa',
+        icon: '🎭',
+        schedule: 'Senin, 14 Des • 07.00 WIB',
+        desc: 'Barang ing Kelas, Iki-Kuwi-Kae, & Geguritan'
+      },
+      {
+        id: 'btq',
+        name: 'BTQ',
+        icon: '🕋',
+        schedule: 'Senin, 14 Des • 09.30 WIB',
+        desc: 'Hamzah Washal, Huruf Dilewati, Waqaf, & Hijaiyah'
+      },
+      {
+        id: 'matematika',
+        name: 'Matematika',
+        icon: '🧮',
+        schedule: 'Selasa, 15 Des • 07.00 WIB',
+        desc: 'Sifat Operasi Hitung, Panjang, Berat, & Waktu'
+      },
+      {
+        id: 'kemuhammadiyahan',
+        name: 'Kemuhammadiyahan',
+        icon: '☀️',
+        schedule: 'Selasa, 15 Des • 09.30 WIB',
+        desc: 'Zakat, Infaq, Sedekah (LAZISMU) & 7 Ortom Muhammadiyah'
       }
     ];
 
@@ -1033,6 +1061,154 @@
         { id: 'bi_28', type: 'isian', bab: 'Kalimat Langsung', question: 'Huruf pertama di dalam tanda petik pada kalimat langsung harus selalu ditulis menggunakan huruf ...', displayAnswer: 'Kapital (besar)', acceptedAnswers: ['kapital', 'huruf kapital', 'besar', 'huruf besar'], hint: 'Kebalikan dari huruf kecil (K _ _ _ _ _ _).', explanation: 'Setiap huruf pertama di dalam tanda petik kalimat langsung diawali huruf kapital.' },
         { id: 'bi_29', type: 'isian', bab: 'Cerita "Bertukar Apa?"', question: 'Dalam cerita "Bertukar Apa?", nama seekor Beruang besar yang membawa 3 sisir pisang hutan adalah ...', displayAnswer: 'Popu', acceptedAnswers: ['popu'], hint: 'Terdiri dari 4 huruf, diawali P (P _ _ _).', explanation: 'Beruang besar dalam cerita tersebut bernama Popu, sedangkan tupainya bernama Lilu.' },
         { id: 'bi_30', type: 'isian', bab: 'Cerita "Bertukar Apa?"', question: 'Kegiatan saling menukar barang secara langsung antara Popu (pisang) dan Lilu (kacang kenari & beri) tanpa uang disebut ...', displayAnswer: 'Barter (bertukar barang)', acceptedAnswers: ['barter', 'tukar', 'bertukar', 'bertukar barang', 'tukar menukar'], hint: 'Istilah menukar barang dengan barang (B _ _ _ _ _).', explanation: 'Popu dan Lilu bertukar makanan (pisang ditukar dengan kacang kenari dan buah beri).' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 5: BAHASA JAWA (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      basa_jawa: [
+        { id: 'bj_1', type: 'pg', bab: 'Barang ing Kelas', question: 'Ing basa Jawa (ngoko), barang kanggo nulis sing ing basa Indonesia diarani "pensil" yaiku ...', options: ['Potlot', 'Bolpoin', 'Mistar', 'Panghapus'], answerIndex: 0, explanation: 'Ing basa Jawa, pensil diarani "potlot", dene pulpen diarani "bolpoin".' },
+        { id: 'bj_2', type: 'pg', bab: 'Barang ing Kelas', question: 'Tembung basa Jawa "Wadah uwuh" ing basa Indonesia tegese ...', options: ['Rak buku', 'Tempat sampah', 'Papan tulis', 'Jam dinding'], answerIndex: 1, explanation: '"Wadah uwuh" tegese tempat sampah, tuladhane: Sampahe dibuwang ing wadah uwuh.' },
+        { id: 'bj_3', type: 'pg', bab: 'Barang ing Kelas', question: '"Lawange kelas dibukak dening Sinta." Tembung "Lawang" ing basa Indonesia tegese ...', options: ['Jendela', 'Meja', 'Pintu', 'Lemari'], answerIndex: 2, explanation: '"Lawang" tegese pintu, dene jendela ing basa Jawa diarani "jendhela".' },
+        { id: 'bj_4', type: 'pg', bab: 'Barang ing Kelas', question: 'Tembung basa Jawa sing tegese "penggaris" yaiku ...', options: ['Gunting', 'Mistar', 'Lem', 'Sapu'], answerIndex: 1, explanation: 'Penggaris ing basa Jawa diarani "mistar" (tuladha: Aku nyilih mistar marang Dika).' },
+        { id: 'bj_5', type: 'pg', bab: 'Barang ing Kelas', question: '"Gendera Merah Putih ana ing pojok kelas." Tegese tembung "Gendera" yaiku ...', options: ['Peta', 'Bendera', 'Jam dinding', 'Buku gambar'], answerIndex: 1, explanation: 'Gendera tegese bendera.' },
+        { id: 'bj_6', type: 'pg', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Tembung panunjuk kanggo nuduhake barang sing CEDHAK BANGET karo awak kita yaiku ...', options: ['Iki', 'Kuwi', 'Kae', 'Sapa'], answerIndex: 0, explanation: '"Iki" (ini) kanggo barang sing cedhak banget, "Kuwi" (itu) rada adoh, lan "Kae" (itu) adoh banget.' },
+        { id: 'bj_7', type: 'pg', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Yen arep nuduhake barang sing ADOH BANGET saka awak kita (umpamane ing pojok kelas), kita nganggo tembung ...', options: ['Iki', 'Kuwi', 'Kae', 'Apa'], answerIndex: 2, explanation: '"Kae" digunakake kanggo nuduhake barang sing adoh banget saka awak kita.' },
+        { id: 'bj_8', type: 'pg', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Ukara pitakon "Iki duweke sapa?" ing basa Indonesia tegese ...', options: ['Ini harganya berapa?', 'Ini milik siapa?', 'Itu di mana letaknya?', 'Apakah ini pensilmu?'], answerIndex: 1, explanation: '"Iki duweke sapa?" tegese "Ini milik siapa?"' },
+        { id: 'bj_9', type: 'pg', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Oriza takon: "Iki potlotmu?" Yen potlot kuwi DUDU duweke Loezi, wangsulan sing bener yaiku ...', options: ['Ya, iki potlotku.', 'Dudu, iki dudu potlotku.', 'Iki duweke sapa?', 'Kae rak buku.'], answerIndex: 1, explanation: 'Yen dudu duweke dhewe, wangsulane: "Dudu, iki dudu potlotku."' },
+        { id: 'bj_10', type: 'pg', bab: 'Geguritan', question: 'Geguritan yaiku ...', options: ['Cerita kewan (fabel)', 'Tembang dolanan anak', 'Puisi Basa Jawa model anyar (modern)', 'Pantun beruntun'], answerIndex: 2, explanation: 'Geguritan yaiku puisi Basa Jawa model anyar (modern) sing ora kaiket aturan kaku.' },
+        { id: 'bj_11', type: 'pg', bab: 'Geguritan', question: 'Nalika maca geguritan, obahing awak lan mimik wajah diarani ...', options: ['Vokal', 'Intonasi', 'Ekspresi', 'Tema'], answerIndex: 2, explanation: 'Ekspresi yaiku mimik wajah lan obahing awak (tangan, mripat) supaya bisa narik kawigatene pamirsa.' },
+        { id: 'bj_12', type: 'pg', bab: 'Geguritan', question: 'Yen maca geguritan kudu cetha pengucapane aksara "a, i, u, e, o" lan ora nggeremeng. Tegese "cetha" yaiku ...', options: ['Banter banget', 'Lirih banget', 'Jelas', 'Cepet'], answerIndex: 2, explanation: 'Vokal sing cetha tegese pengucapan swara kudu jelas, ora nggeremeng.' },
+        { id: 'bj_13', type: 'pg', bab: 'Geguritan', question: 'Langkah sing NOMER SIJI (pisanan) yen arep nggawe teks geguritan yaiku ...', options: ['Nentukno judhul', 'Nentukno tema', 'Milih tembung sing apik', 'Maca ing ngarep kelas'], answerIndex: 1, explanation: 'Langkah nggawe geguritan: (1) Nentukno tema, (2) Nentukno judhul (irah-irahan), (3) Milih tembung sing apik.' },
+        { id: 'bj_14', type: 'pg', bab: 'Geguritan', question: 'Penulis utawa wong sing nggawe geguritan diarani ...', options: ['Pengarit', 'Panggurit', 'Penglaris', 'Dalang'], answerIndex: 1, explanation: 'Jeneng sing nggawe geguritan diarani Panggurit.' },
+        { id: 'bj_15', type: 'pg', bab: 'Geguritan', question: 'Tembung "Irah-irahan" ing geguritan padha tegese karo ...', options: ['Tema', 'Intonasi', 'Vokal', 'Judhul'], answerIndex: 3, explanation: 'Irah-irahan yaiku judhul geguritan sing ana ing bagean awal.' },
+        { id: 'bj_16', type: 'pg', bab: 'Geguritan', question: 'Nalika maca geguritan sing isine "Semangat Merdeka", kita kudu nganggo intonasi sing ...', options: ['Teges (tegas)', 'Lirih lan lemes', 'Nangis', 'Datar kaya wong maca koran'], answerIndex: 0, explanation: 'Geguritan bertema semangat kudu diwaca nganggo intonasi sing teges (ora datar utawa lirih).' },
+        { id: 'bj_17', type: 'pg', bab: 'Geguritan', question: 'Salah sijine cirine geguritan yaiku "Isine Mentes". Tegese "mentes" yaiku ...', options: ['Tulisane dawa banget kaya dongeng', 'Isine padet, gak mbulet, lan nduwe makna sing jero', 'Kudu nganggo tembang macapat', 'Ora oleh ana judhule'], answerIndex: 1, explanation: 'Mentes tegese isine padet, ora mbulet, lan nduweni makna sing jero.' },
+        { id: 'bj_18', type: 'pg', bab: 'Geguritan', question: 'Sadurunge tampil maca geguritan ing ngarep kelas, kita kudu ... dhisik supaya lancar.', options: ['Dolanan', 'Latihan', 'Turu', 'Ndelok film'], answerIndex: 1, explanation: 'Sadurunge tampil maca geguritan, kita perlu latihan vokal, intonasi, lan ekspresi.' },
+        // Isian Bahasa Jawa
+        { id: 'bj_19', type: 'isian', bab: 'Barang ing Kelas', question: 'Ing basa Jawa, "jam dinding" diarani jam ...', displayAnswer: 'Tembok (jam tembok)', acceptedAnswers: ['tembok', 'jam tembok'], hint: 'Jam sing dipasang ing tembok (T _ _ _ _ _).', explanation: 'Jam dinding ing basa Jawa diarani "jam tembok".' },
+        { id: 'bj_20', type: 'isian', bab: 'Barang ing Kelas', question: 'Piranti ing kelas kanggo ngresiki lantai saka lebu yaiku ...', displayAnswer: 'Sapu', acceptedAnswers: ['sapu'], hint: 'Huruf depane S, 4 huruf (S _ _ _).', explanation: 'Sapu digunakake kanggo ngresiki kelas.' },
+        { id: 'bj_21', type: 'isian', bab: 'Barang ing Kelas', question: 'Piranti kanggo nempelake kertas ing kelas yaiku ...', displayAnswer: 'Lem', acceptedAnswers: ['lem', 'perekat'], hint: 'Cuma 3 huruf, diwiwiti L (L _ _).', explanation: 'Lem digunakake kanggo nempel kertas.' },
+        { id: 'bj_22', type: 'isian', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Kanggo takon jinise barang ing basa Jawa, kita nganggo tembung pitakon "..." (contoh: Iki ...?)', displayAnswer: 'Apa', acceptedAnswers: ['apa'], hint: 'Tembung pitakon 3 huruf (A _ _).', explanation: 'Kanggo takon jinise barang, kita nganggo tembung "apa" (tuladha: Iki apa? Iki potlot).' },
+        { id: 'bj_23', type: 'isian', bab: 'Tembung Panunjuk & Duweke Sapa', question: 'Tembung panunjuk kanggo barang sing rada adoh nanging isih katon cetha yaiku ...', displayAnswer: 'Kuwi', acceptedAnswers: ['kuwi'], hint: 'Antarane Iki lan Kae (K _ _ _).', explanation: 'Iki (cedhak banget), Kuwi (rada adoh, isih katon cetha), Kae (adoh banget).' },
+        { id: 'bj_24', type: 'isian', bab: 'Geguritan', question: 'Tembung geguritan asale saka tembung lingga "..." sing artine tulisan utawa tatanan tembung sing endah.', displayAnswer: 'Gurit', acceptedAnswers: ['gurit'], hint: 'G _ _ _ _.', explanation: 'Tembung linggane geguritan yaiku "gurit".' },
+        { id: 'bj_25', type: 'isian', bab: 'Geguritan', question: 'Munggah mudhune swara (banter, lirih, utawa mandheg) nalika maca geguritan diarani ...', displayAnswer: 'Intonasi', acceptedAnswers: ['intonasi'], hint: 'Diwiwiti huruf I (I _ _ _ _ _ _ _).', explanation: 'Intonasi yaiku munggah mudhune swara nalika maca geguritan.' },
+        { id: 'bj_26', type: 'isian', bab: 'Geguritan', question: 'Geguritan kuwi puisi Basa Jawa model anyar sing ora kaiket karo ... sing kaku.', displayAnswer: 'Aturan', acceptedAnswers: ['aturan', 'aturan kaku'], hint: 'A _ _ _ _ _.', explanation: 'Geguritan ora kaiket aturan sing kaku (bebas jumlah baris lan bait).' },
+        { id: 'bj_27', type: 'isian', bab: 'Geguritan', question: 'Ing buku paket, geguritan kanthi irah-irahan "Ibu" (karya Ara Aira) nduweni 2 bait, lan saben bait dumadi saka ... larik/baris.', displayAnswer: '4 (papat)', acceptedAnswers: ['4', 'papat', 'empat', '4 baris', '4 larik'], hint: 'Cacahe larik ing saben bait ana ...', explanation: 'Geguritan "Ibu" dumadi saka 2 bait, saben bait ana 4 larik/baris.' },
+        { id: 'bj_28', type: 'isian', bab: 'Geguritan', question: 'Wacanen: "Nalika Wana Kelangan Ambegan" dening Dadan Nugraha — "Ing tanah Kalimantan sing ijo gumelar..." Irah-irahan geguritan kasebut yaiku ...', displayAnswer: 'Nalika Wana Kelangan Ambegan', acceptedAnswers: ['nalika wana kelangan ambegan'], hint: 'Judhul sing ana ing dhuwur dhewe.', explanation: 'Irah-irahan (judhul) geguritan kasebut yaiku "Nalika Wana Kelangan Ambegan".' },
+        { id: 'bj_29', type: 'isian', bab: 'Geguritan', question: 'Saka geguritan "Nalika Wana Kelangan Ambegan" karya Dadan Nugraha, jeneng panggurite yaiku ...', displayAnswer: 'Dadan Nugraha', acceptedAnswers: ['dadan nugraha', 'dadan'], hint: 'Jeneng ing ngisore judhul geguritan.', explanation: 'Panggurit (penulis) geguritan kasebut yaiku Dadan Nugraha.' },
+        { id: 'bj_30', type: 'isian', bab: 'Geguritan', question: 'Geguritan "Nalika Wana Kelangan Ambegan" nyritakake kedadean kobongan wana ing tanah ...', displayAnswer: 'Kalimantan', acceptedAnswers: ['kalimantan', 'tanah kalimantan'], hint: 'Jeneng pulo ing baris kapisan.', explanation: 'Baris kapisan nyebutake: "Ing tanah Kalimantan sing ijo gumelar..."' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 6: BTQ — BACA TULIS AL-QUR'AN (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      btq: [
+        { id: 'btq_1', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Hamzah washal dibaca ketika ...', options: ['Berhenti di tengah kata', 'Memulai bacaan (awal bacaan)', 'Berada di akhir kalimat', 'Disambung dengan kata sebelumnya'], answerIndex: 1, explanation: 'Hamzah washal dibaca ketika memulai bacaan, dan tidak dibaca (dilewati) saat disambungkan dengan kata sebelumnya.' },
+        { id: 'btq_2', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Hamzah washal pada kata اَلْمَسْجِدِ TIDAK dibaca apabila ...', options: ['Dibaca sendiri', 'Menjadi awal bacaan', 'Disambungkan (washal) dengan kata sebelumnya', 'Diulang dua kali'], answerIndex: 2, explanation: 'Jika disambungkan dengan kata sebelumnya (washal), hamzah washal dilewati/tidak dibaca.' },
+        { id: 'btq_3', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Kata بِسْمِ اللّٰهِ cara membacanya yang benar adalah ...', options: ['Bismi Allahi', 'Bismillāhi', 'Bismi Ilahi', 'Bismu Allahi'], answerIndex: 1, explanation: 'Hamzah washal pada lafaz Allah dilewati ketika disambung dengan kata "Bismi", sehingga dibaca "Bismillāhi".' },
+        { id: 'btq_4', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Alif-lam ta’rif ditulis dengan huruf Arab ... dan berfungsi menunjukkan kata benda tertentu ("itu" / "yang").', options: ['أَبْ', 'ال', 'لَا', 'مِنْ'], answerIndex: 1, explanation: 'Alif-lam ta’rif ditulis dengan huruf ال ("Al").' },
+        { id: 'btq_5', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Jika membaca kata اَلْكِتَابُ dari awal bacaan, cara membacanya adalah ...', options: ['Wal-kitābu', 'Fil-kitābi', 'Al-kitābu', 'Bil-kitābi'], answerIndex: 2, explanation: 'Sesuai Password 1A: Hamzah washal bertemu Lam (ل) di awal bacaan dibaca "a", sehingga dibaca Al-kitābu.' },
+        { id: 'btq_6', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Jika kata قُرْءَانٌ (Qur’an) didahului oleh alif-lam ال menjadi اَلْقُرْءَانُ, maka artinya menjadi ...', options: ['Sebuah Qur’an', 'Qur’an itu', 'Membaca Qur’an', 'Bukan Qur’an'], answerIndex: 1, explanation: 'Alif-lam ta’rif bermakna "itu" atau "yang". Jadi قُرْءَانٌ (Qur’an) → اَلْقُرْءَانُ (Qur’an itu).' },
+        { id: 'btq_7', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Perhatikan kata اُقْعُدُوْا (Password 3A). Jika memulai bacaan dari kata tersebut, hamzah washal dibaca ...', options: ['u (Uq’udū)', 'i (Iq’udū)', 'a (Aq’udū)', 'o (Oq’udū)'], answerIndex: 0, explanation: 'Password 3A: Hamzah washal bukan Lam (ل), jika huruf setelah mati berbunyi "u", maka hamzah washal dibaca "u".' },
+        { id: 'btq_8', type: 'pg', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Perhatikan kata اِقْرَأْ pada Surah Al-Alaq (Password 3B). Jika memulai bacaan, hamzah washal dibaca ...', options: ['a (Aqra’)', 'i (Iqra’)', 'u (Uqra’)', 'o (Oqra’)'], answerIndex: 1, explanation: 'Password 3B: Hamzah washal bukan Lam (ل), jika setelah mati bukan bunyi "u", maka dibaca "i" (Iqra’).' },
+        { id: 'btq_9', type: 'pg', bab: 'Bab 2: Huruf yang Dilewati', question: 'Pada lafaz وَالشَّمْسِ, huruf yang dilewati / tidak dibaca (Alif-Lam Syamsiyah) adalah ...', options: ['Huruf Mim dan Sin', 'Huruf Alif dan Lam', 'Huruf Wawu dan Syin', 'Semua huruf dibaca'], answerIndex: 1, explanation: 'Pada Alif-Lam Syamsiyah, huruf Alif dan Lam dilewati dan langsung melebur ke huruf Syin yang bertasydid (Wasy-syamsi).' },
+        { id: 'btq_10', type: 'pg', bab: 'Bab 2: Huruf yang Dilewati', question: 'Bagaimana cara membaca lafaz وَاسْتَغْفِرْهُ yang benar?', options: ['Wa astaghfirhu', 'Wastaghfirhu', 'Wa istaghfirhu', 'Wa ustaghfirhu'], answerIndex: 1, explanation: 'Hamzah washal berada di tengah bacaan (didahului huruf Wa), sehingga dilewati dan dibaca langsung "Wastaghfirhu".' },
+        { id: 'btq_11', type: 'pg', bab: 'Bab 2: Huruf yang Dilewati', question: 'Pada kata قَالُوْا, terdapat tanda bulatan kecil di atas huruf Alif paling belakang (Alif Ziyadah). Cara membacanya adalah ...', options: ['Alif paling belakang dilewati, dibaca Qālū', 'Alif dibaca bunyi "A" panjang', 'Alif dibaca memantul (Qalqalah)', 'Berhenti sejenak di huruf Alif'], answerIndex: 0, explanation: 'Alif Ziyadah (setelah Wau Jama’ah dengan bulatan kecil di atasnya) sama sekali tidak dibaca/dilewati dalam rasm Utsmani.' },
+        { id: 'btq_12', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Waqaf dalam membaca Al-Qur’an berarti ...', options: ['Memulai bacaan dari awal', 'Menghentikan suara atau bacaan sejenak untuk mengambil napas', 'Mempercepat bacaan ayat', 'Mengulang semua surat'], answerIndex: 1, explanation: 'Waqaf secara bahasa artinya menahan/berhenti, secara istilah menghentikan bacaan sejenak untuk mengambil napas dengan niat melanjutkan.' },
+        { id: 'btq_13', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Jika menemukan tanda waqaf Lazim ( م ) dalam Al-Qur’an, sebaiknya kita ...', options: ['Terus membaca tanpa berhenti', 'Wajib berhenti atau waqaf', 'Mengulang bacaan dari awal ayat', 'Membaca dengan sangat cepat'], answerIndex: 1, explanation: 'Tanda م (Waqaf Lazim) artinya wajib berhenti.' },
+        { id: 'btq_14', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Tanda waqaf "لا" (La Al-waqfah) dalam Al-Qur’an memiliki arti ...', options: ['Wajib berhenti', 'Lebih baik berhenti', 'Dilarang berhenti', 'Boleh berhenti atau lanjut'], answerIndex: 2, explanation: 'Tanda "لا" (La Al-waqfah) berarti dilarang berhenti pada tempat tersebut.' },
+        { id: 'btq_15', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Kata عَلِيْمٌ jika diwaqafkan (berhenti di akhir ayat) dibaca ...', options: ['aliimin', 'aliiman', 'aliimun', 'aliim'], answerIndex: 3, explanation: 'Huruf berharakat hidup (fathah/kasrah/dhammah) jika diwaqafkan dibaca sukun/mati, sehingga عَلِيْمٌ dibaca "aliim".' },
+        { id: 'btq_16', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Kata حِسَابًا (berharakat fathatain) jika diwaqafkan dibaca ...', options: ['hisaab', 'hisaabaa (panjang 2 harakat)', 'hisaaban', 'hisaabin'], answerIndex: 1, explanation: 'Huruf berharakat fathatain jika diwaqafkan dibaca panjang 2 harakat (tanpa bunyi tanwin), yaitu "hisaabaa".' },
+        { id: 'btq_17', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Huruf yang digunakan untuk membaca dan menulis Al-Qur’an disebut huruf ...', options: ['Latin', 'Jawa', 'Hijaiyah', 'Romawi'], answerIndex: 2, explanation: 'Al-Qur’an ditulis dan dibaca menggunakan huruf Hijaiyah.' },
+        { id: 'btq_18', type: 'pg', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Hikmah mempelajari hamzah washal dan tanda waqaf adalah agar kita dapat ...', options: ['Membaca Al-Qur’an dengan benar sesuai kaidah tajwid dan menjaga maknanya', 'Menghafal bahasa Latin lebih cepat', 'Berbicara dengan suara sangat keras', 'Menulis angka dengan rapi'], answerIndex: 0, explanation: 'Mempelajari hamzah washal, huruf dilewati, dan waqaf membuat bacaan Al-Qur’an kita tartil, benar sesuai tajwid, dan maknanya tetap terjaga.' },
+        // Isian BTQ
+        { id: 'btq_19', type: 'isian', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Hamzah washal selalu berada pada bagian ... kata (awal / tengah / akhir).', displayAnswer: 'Awal', acceptedAnswers: ['awal', 'awal kata', 'depan'], hint: 'Posisinya paling depan.', explanation: 'Hamzah washal selalu terletak di awal kata bahasa Arab.' },
+        { id: 'btq_20', type: 'isian', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Hamzah washal ditandai dengan huruf Alif yang di atasnya terdapat tanda kepala huruf ... kecil.', displayAnswer: 'Shad (ص)', acceptedAnswers: ['shad', 'shod', 'sad', 'sod'], hint: 'Huruf hijaiyah yang berbunyi Sh... (S _ _ _).', explanation: 'Tanda hamzah washal (ٱ) adalah Alif dengan kepala huruf Shad kecil di atasnya.' },
+        { id: 'btq_21', type: 'isian', bab: 'Bab 1 & 4: Hamzah Washal', question: 'Selain pada Alif-Lam, huruf kata اِسْمُهُ, اِبْنٌ, dan اِمْرُؤٌ termasuk pengecualian Password 3C sehingga hamzah washalnya dibaca ...', displayAnswer: 'i', acceptedAnswers: ['i', 'bunyi i', 'huruf i'], hint: 'Contoh: Ismuhul-masīhu ‘Īsā.', explanation: 'Kata اِمْرُؤٌ, اِبْنٌ, اِسْمٌ termasuk Password 3C yang hamzah washalnya selalu dibaca "i".' },
+        { id: 'btq_22', type: 'isian', bab: 'Bab 2: Huruf yang Dilewati', question: 'Hukum bacaan Alif-Lam yang huruf Lam-nya dilewati dan langsung masuk ke huruf bertasydid dinamakan Alif-Lam ...', displayAnswer: 'Syamsiyah', acceptedAnswers: ['syamsiyah', 'alif lam syamsiyah', 'syamsiyyah'], hint: 'Contohnya وَالشَّمْسِ (S _ _ _ _ _ _ _ _).', explanation: 'Alif-Lam Syamsiyah meleburkan bunyi Alif dan Lam ke dalam salah satu dari 14 huruf Syamsiyah bertasydid.' },
+        { id: 'btq_23', type: 'isian', bab: 'Bab 2: Huruf yang Dilewati', question: 'Huruf Alif tambahan setelah Wau Jama’ah yang bertanda bulatan kecil di atasnya dan tidak dibaca dinamakan Alif ...', displayAnswer: 'Ziyadah', acceptedAnswers: ['ziyadah', 'alif ziyadah'], hint: 'Artinya tambahan, diawali Z (Z _ _ _ _ _ _).', explanation: 'Alif Ziyadah (tambahan) tidak dibaca baik pendek maupun panjang.' },
+        { id: 'btq_24', type: 'isian', bab: 'Bab 2: Huruf yang Dilewati', question: 'Tulisan وَالضُّحٰى jika dibaca, huruf Alif dan Lam-nya dilewati sehingga berbunyi ...', displayAnswer: 'Wadh-dhuha (Wadhuha)', acceptedAnswers: ['wadh dhuha', 'wadh-dhuha', 'wadhuha', 'wadduha', 'wad dhuha', 'wadh dhuhaa'], hint: 'Langsung dari Wa ke Dhu... (W _ _ - _ _ _ _ _).', explanation: 'Alif dan Lam dilewati karena bertemu huruf Syamsiyah Dhod, sehingga dibaca Wadh-dhuhaa.' },
+        { id: 'btq_25', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Tanda waqaf "ج" disebut waqaf Jaiz, artinya ... berhenti atau melanjutkan bacaan.', displayAnswer: 'Boleh', acceptedAnswers: ['boleh', 'sama sama boleh', 'boleh berhenti atau lanjut'], hint: 'Sama-sama diizinkan (B _ _ _ _).', explanation: 'Waqaf Jaiz (ج) berarti boleh berhenti atau boleh melanjutkan (sama-sama boleh).' },
+        { id: 'btq_26', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Tanda waqaf "قلى" (Al-waqfu aula) artinya lebih baik ...', displayAnswer: 'Berhenti', acceptedAnswers: ['berhenti', 'waqaf'], hint: 'Kebalikan dari lanjut (B _ _ _ _ _ _ _).', explanation: 'Al-waqfu aula (قلى) artinya lebih baik berhenti, sedangkan Al-washlu aula (صلى) lebih baik dilanjutkan.' },
+        { id: 'btq_27', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Apabila berhenti (waqaf) pada huruf Ta’ Marbutah (ة) seperti pada kata اَلْوَاقِعَةُ, maka suaranya diubah menjadi huruf ... sukun.', displayAnswer: 'Ha’ (هْ)', acceptedAnswers: ['ha', 'ha sukun', 'h'], hint: 'Dibaca Al-waaqi’ah, berakhiran huruf ...', explanation: 'Ta’ Marbutah (ة) jika diwaqafkan berubah bunyinya menjadi Ha’ sukun (هْ).' },
+        { id: 'btq_28', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Menurut buku paket BTQ kelas 3, jumlah keseluruhan huruf hijaiyah adalah ... huruf.', displayAnswer: '29', acceptedAnswers: ['29', 'dua puluh sembilan', '29 huruf'], hint: 'Angka antara 28 dan 30.', explanation: 'Di buku BTQ tertulis huruf hijaiyah berjumlah 29 huruf.' },
+        { id: 'btq_29', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Huruf hijaiyah yang berada tepat setelah huruf Sin (س) adalah ...', displayAnswer: 'Syin (ش)', acceptedAnswers: ['syin', 'syin ش', 'ش'], hint: 'Bentuknya mirip Sin tetapi bertitik tiga di atas.', explanation: 'Urutan huruf hijaiyah: ... Sin (س), Syin (ش), Shod (ص), Dhod (ض) ...' },
+        { id: 'btq_30', type: 'isian', bab: 'Bab 3: Waqaf & Hijaiyah', question: 'Tanda waqaf berupa titik tiga ganda (؞ ؞) disebut waqaf ..., artinya berhenti pada salah satu tanda saja.', displayAnswer: 'Mu’anaqah', acceptedAnswers: ['muanaqah', 'mu anaqah', 'mu’anaqah'], hint: 'Diawali Mu... (M _ ’ _ _ _ _ _ _).', explanation: 'Waqaf Mu’anaqah (؞ ؞) artinya berhenti pada salah satu titik tiga tersebut, tidak pada keduanya.' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 7: MATEMATIKA (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      matematika: [
+        { id: 'mtk_1', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Sifat operasi hitung di mana posisi angka bisa ditukar tempatnya dan hasilnya tetap sama (misal 20 + 30 = 30 + 20) disebut sifat ...', options: ['Komutatif (pertukaran)', 'Asosiatif (pengelompokan)', 'Distributif (penyebaran)', 'Konservatif'], answerIndex: 0, explanation: 'Sifat Komutatif adalah sifat pertukaran yang berlaku untuk penjumlahan dan perkalian.' },
+        { id: 'mtk_2', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Sifat Komutatif (pertukaran) berlaku pada operasi hitung ..., tetapi TIDAK berlaku pada pengurangan dan pembagian.', options: ['Penjumlahan dan pengurangan', 'Penjumlahan dan perkalian', 'Perkalian dan pembagian', 'Pengurangan dan pembagian'], answerIndex: 1, explanation: 'Komutatif dan Asosiatif hanya berlaku untuk penjumlahan dan perkalian (contoh: 40 - 10 ≠ 10 - 40).' },
+        { id: 'mtk_3', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Perhatikan operasi berikut: (10 + 20) + 30 = 10 + (20 + 30) = 60. Contoh tersebut menunjukkan sifat ...', options: ['Komutatif', 'Asosiatif (pengelompokan)', 'Distributif', 'Pengurangan'], answerIndex: 1, explanation: 'Mengubah pengelompokan tanda kurung pada penjumlahan atau perkalian dengan hasil tetap sama disebut sifat Asosiatif.' },
+        { id: 'mtk_4', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Dengan menggunakan sifat Distributif (penyebaran), bentuk 2 × (10 + 20) sama nilainya dengan ...', options: ['(2 + 10) × (2 + 20)', '(2 × 10) + (2 × 20)', '(2 × 10) × 20', '2 + 10 + 20'], answerIndex: 1, explanation: 'Sifat distributif menyebarkan perkalian ke dalam penjumlahan: 2 × (10 + 20) = (2 × 10) + (2 × 20) = 20 + 40 = 60.' },
+        { id: 'mtk_5', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Ayah membeli 8 kotak buku. Setiap kotak berisi 15 buku. Berapa total buku yang dibeli Ayah?', options: ['90 buku', '110 buku', '120 buku', '135 buku'], answerIndex: 2, explanation: '8 × 15 = (8 × 10) + (8 × 5) = 80 + 40 = 120 buku.' },
+        { id: 'mtk_6', type: 'pg', bab: 'Sifat Operasi Hitung', question: 'Aisah punya 5 kotak berisi masing-masing 8 pensil. Ia membagi semua pensil ke 4 teman secara adil. Berapa pensil yang didapat tiap teman?', options: ['8 pensil', '10 pensil', '12 pensil', '40 pensil'], answerIndex: 1, explanation: 'Total pensil = 5 × 8 = 40 pensil. Dibagi 4 teman = 40 : 4 = 10 pensil tiap teman.' },
+        { id: 'mtk_7', type: 'pg', bab: 'Satuan Panjang', question: 'Alat ukur yang paling tepat digunakan oleh penjahit untuk mengukur panjang kain dan ukuran tubuh adalah ...', options: ['Penggaris', 'Meteran pita', 'Meteran gulung proyek', 'Timbangan dapur'], answerIndex: 1, explanation: 'Meteran pita digunakan untuk mengukur panjang kain dan ukuran tubuh, sedangkan penggaris untuk benda pendek dan meteran saku/gulung untuk bangunan.' },
+        { id: 'mtk_8', type: 'pg', bab: 'Satuan Panjang', question: 'Panjang tali 200 cm sama dengan ... meter.', options: ['2 m', '20 m', '200 m', '0,2 m'], answerIndex: 0, explanation: '1 meter = 100 cm. Dari cm ke m naik 2 tangga (: 100), jadi 200 cm = 200 : 100 = 2 m.' },
+        { id: 'mtk_9', type: 'pg', bab: 'Satuan Panjang', question: 'Jarak rumah Ikal ke sekolah adalah 2 km. Berapa meter jarak rumah Ikal ke sekolah?', options: ['200 m', '2.000 m', '20 m', '20.000 m'], answerIndex: 1, explanation: '1 km = 1.000 m. Jadi 2 km = 2 × 1.000 = 2.000 m.' },
+        { id: 'mtk_10', type: 'pg', bab: 'Satuan Panjang', question: 'Panjang kain Ibu 5 meter. Jika dipotong sepanjang 200 cm, sisa kainnya adalah ... meter.', options: ['3 m', '4 m', '2 m', '5 m'], answerIndex: 0, explanation: '200 cm = 2 m. Sisa kain = 5 m - 2 m = 3 m.' },
+        { id: 'mtk_11', type: 'pg', bab: 'Satuan Panjang', question: 'Panjang meja 1 meter dan panjang kursi 80 cm. Berapa selisih panjang meja dan kursi tersebut?', options: ['10 cm', '15 cm', '20 cm', '25 cm'], answerIndex: 2, explanation: '1 meter = 100 cm. Selisihnya = 100 cm - 80 cm = 20 cm.' },
+        { id: 'mtk_12', type: 'pg', bab: 'Satuan Berat', question: 'Alat ukur berat yang digunakan untuk menimbang bahan-bahan kue agar takarannya pas saat memasak adalah ...', options: ['Timbangan badan', 'Timbangan dapur', 'Timbangan duduk besar', 'Penggaris'], answerIndex: 1, explanation: 'Timbangan dapur digunakan untuk menimbang bahan kue/masakan; timbangan badan untuk berat badan; timbangan kodok/duduk untuk pedagang pasar.' },
+        { id: 'mtk_13', type: 'pg', bab: 'Satuan Berat', question: '1 kilogram (kg) sama dengan ... gram.', options: ['10 g', '100 g', '1.000 g', '10.000 g'], answerIndex: 2, explanation: 'Dari kg ke gram turun 3 tangga (× 1.000), jadi 1 kg = 1.000 gram.' },
+        { id: 'mtk_14', type: 'pg', bab: 'Satuan Berat', question: 'Berat beras 2.000 gram sama dengan ... kilogram.', options: ['1 kg', '2 kg', '3 kg', '20 kg'], answerIndex: 1, explanation: 'Dari gram ke kg dibagi 1.000: 2.000 : 1.000 = 2 kg.' },
+        { id: 'mtk_15', type: 'pg', bab: 'Satuan Berat', question: 'Ibu membeli gula 1½ kg dan tepung 2½ kg. Berapa berat belanjaan Ibu seluruhnya?', options: ['3 kg', '4 kg', '4½ kg', '5 kg'], answerIndex: 1, explanation: '1½ kg + 2½ kg = 1,5 + 2,5 = 4 kg.' },
+        { id: 'mtk_16', type: 'pg', bab: 'Satuan Waktu', question: 'Dalam 3 jam, terdapat ... menit.', options: ['60 menit', '90 menit', '120 menit', '180 menit'], answerIndex: 3, explanation: '1 jam = 60 menit, maka 3 jam = 3 × 60 = 180 menit.' },
+        { id: 'mtk_17', type: 'pg', bab: 'Satuan Waktu', question: 'Film kartun dimulai pukul 08.30 dan berakhir pukul 10.00. Berapa lama durasi film tersebut?', options: ['1 jam', '1 jam 15 menit', '1 jam 30 menit', '2 jam'], answerIndex: 2, explanation: 'Dari 08.30 ke 09.30 adalah 1 jam, ditambah 30 menit ke 10.00 = 1 jam 30 menit.' },
+        { id: 'mtk_18', type: 'pg', bab: 'Satuan Waktu', question: 'Kael belajar selama 45 menit. Berapa jam Kael belajar?', options: ['¼ jam', '½ jam', '¾ jam', '1 jam'], answerIndex: 2, explanation: '1 jam = 60 menit. 45 / 60 = 3/4 jam (tiga per empat jam).' },
+        // Isian Matematika
+        { id: 'mtk_19', type: 'isian', bab: 'Sifat Operasi Hitung', question: 'Ibu membeli 63 apel, lalu membeli lagi 55 apel. Jumlah apel Ibu sekarang adalah ... apel.', displayAnswer: '118', acceptedAnswers: ['118', '118 apel'], hint: '63 + 55 = ...', explanation: '63 + 55 = 118 apel.' },
+        { id: 'mtk_20', type: 'isian', bab: 'Sifat Operasi Hitung', question: 'Ali menabung Rp 5.000 setiap hari selama 6 hari, lalu membeli mainan seharga Rp 20.000. Sisa uang tabungan Ali adalah Rp ...', displayAnswer: '10.000', acceptedAnswers: ['10000', '10 000', 'rp 10000', 'rp10000', '10000 rupiah'], hint: '(5.000 × 6) - 20.000 = ...', explanation: 'Tabungan = 6 × 5.000 = 30.000. Sisa = 30.000 - 20.000 = Rp 10.000.' },
+        { id: 'mtk_21', type: 'isian', bab: 'Sifat Operasi Hitung', question: 'Di sebuah kelas ada 6 baris kursi. Setiap baris ada 5 kursi, dan setiap kursi diduduki 2 siswa. Jumlah seluruh siswa adalah ... siswa.', displayAnswer: '60', acceptedAnswers: ['60', '60 siswa'], hint: '(6 × 5) × 2 = ...', explanation: '(6 × 5) × 2 = 30 × 2 = 60 siswa (sifat Asosiatif).' },
+        { id: 'mtk_22', type: 'isian', bab: 'Sifat Operasi Hitung', question: 'Hitung dengan sifat distributif: 3 × (4 + 5) = (3 × 4) + (3 × 5) = ...', displayAnswer: '27', acceptedAnswers: ['27'], hint: '12 + 15 = ...', explanation: '(3 × 4) + (3 × 5) = 12 + 15 = 27.' },
+        { id: 'mtk_23', type: 'isian', bab: 'Satuan Panjang', question: 'Panjang papan tulis 5 meter sama dengan ... cm.', displayAnswer: '500', acceptedAnswers: ['500', '500 cm'], hint: '5 × 100 = ...', explanation: '1 m = 100 cm, maka 5 m = 5 × 100 = 500 cm.' },
+        { id: 'mtk_24', type: 'isian', bab: 'Satuan Panjang', question: 'Panjang meja 120 cm dan panjang kursi 90 cm. Selisih panjang meja dan kursi adalah ... cm.', displayAnswer: '30', acceptedAnswers: ['30', '30 cm'], hint: '120 - 90 = ...', explanation: '120 cm - 90 cm = 30 cm.' },
+        { id: 'mtk_25', type: 'isian', bab: 'Satuan Panjang', question: 'Jarak rumah Kael ke sekolah 1 km 500 m. Jika ia sudah berjalan 500 m, sisa jarak yang masih harus ditempuh Kael adalah ... meter.', displayAnswer: '1.000 (1 km)', acceptedAnswers: ['1000', '1000 m', '1000 meter', '1 km', '1 kilometer'], hint: '1 km 500 m - 500 m = 1 km = ... meter.', explanation: '1 km 500 m = 1.500 m. Dikurangi 500 m = 1.000 m (1 km).' },
+        { id: 'mtk_26', type: 'isian', bab: 'Satuan Berat', question: '1 kilogram sama dengan ... ons (hg).', displayAnswer: '10', acceptedAnswers: ['10', '10 ons', '10 hg'], hint: 'Dari kg ke hg turun 1 tangga (× 10).', explanation: '1 kg = 10 ons (hg), dan 1 ons = 100 gram.' },
+        { id: 'mtk_27', type: 'isian', bab: 'Satuan Berat', question: 'Ibu membeli semangka 1,5 kg. Berat semangka tersebut sama dengan ... gram.', displayAnswer: '1.500', acceptedAnswers: ['1500', '1500 g', '1500 gram'], hint: '1,5 × 1.000 = ...', explanation: '1,5 kg = 1,5 × 1.000 = 1.500 gram.' },
+        { id: 'mtk_28', type: 'isian', bab: 'Satuan Berat', question: 'Ibu membuat 2 kg kue kering. Jika 1 toples berisi 500 gram kue, berapa toples kue yang bisa diisi Ibu?', displayAnswer: '4', acceptedAnswers: ['4', '4 toples'], hint: '2 kg = 2.000 gram, lalu 2.000 : 500 = ...', explanation: '2 kg = 2.000 gram. 2.000 : 500 = 4 toples.' },
+        { id: 'mtk_29', type: 'isian', bab: 'Satuan Waktu', question: 'Loezi belajar mulai pukul 18.30 dan selesai pukul 19.15. Lama waktu Loezi belajar adalah ... menit.', displayAnswer: '45', acceptedAnswers: ['45', '45 menit'], hint: 'Dari 18.30 ke 19.00 (30 menit) + 15 menit = ...', explanation: '30 menit + 15 menit = 45 menit.' },
+        { id: 'mtk_30', type: 'isian', bab: 'Satuan Waktu', question: '1 hari sama dengan 24 jam, sedangkan 1 minggu sama dengan ... hari.', displayAnswer: '7', acceptedAnswers: ['7', '7 hari', 'tujuh'], hint: 'Senin sampai Minggu ada ... hari.', explanation: '1 minggu = 7 hari (dan 1 bulan = 30 hari).' }
+      ],
+
+      // -----------------------------------------------------------------------
+      // MAPEL 8: KEMUHAMMADIYAHAN (30 SOAL: 18 PG + 12 ISIAN)
+      // -----------------------------------------------------------------------
+      kemuhammadiyahan: [
+        { id: 'kmh_1', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Sebagian harta yang WAJIB dikeluarkan oleh orang Islam yang mampu untuk diberikan kepada orang yang membutuhkan disebut ...', options: ['Zakat', 'Hadiah', 'Pinjaman', 'Jual beli'], answerIndex: 0, explanation: 'Zakat adalah sebagian harta yang wajib dikeluarkan oleh umat Islam yang mampu sesuai aturan agama.' },
+        { id: 'kmh_2', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Perintah Allah SWT untuk mendirikan shalat dan menunaikan zakat terdapat dalam Al-Qur’an surat ...', options: ['Al-Baqarah ayat 43', 'Al-Jumu’ah ayat 9', 'Al-Ahqaf ayat 35', 'Al-Kautsar ayat 1'], answerIndex: 0, explanation: 'QS. Al-Baqarah ayat 43: "Dan dirikanlah shalat, tunaikanlah zakat, dan rukuklah beserta orang-orang yang rukuk."' },
+        { id: 'kmh_3', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Di bawah ini yang termasuk tujuan mulia dari menunaikan zakat adalah, KECUALI ...', options: ['Membersihkan harta dan menumbuhkan rasa peduli', 'Mengurangi kesenjangan antara orang kaya dan miskin', 'Membuat orang menjadi sombong dan kikir', 'Melatih ketaatan kepada Allah SWT'], answerIndex: 2, explanation: 'Zakat bertujuan membantu orang membutuhkan, membersihkan harta, menumbuhkan kepedulian, mengurangi kesenjangan, dan melatih ketaatan.' },
+        { id: 'kmh_4', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Lembaga resmi milik Muhammadiyah yang mengurusi penghimpunan dan penyaluran zakat, infaq, dan sedekah adalah ...', options: ['LAZISMU', 'Tapak Suci', 'Hizbul Wathan', 'Koperasi Sekolah'], answerIndex: 0, explanation: 'LAZISMU adalah singkatan dari Lembaga Amil Zakat, Infaq, dan Sedekah Muhammadiyah.' },
+        { id: 'kmh_5', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Sedekah adalah perbuatan baik yang dilakukan dengan ikhlas karena ...', options: ['Diri sendiri', 'Ingin dipuji teman', 'Guru kelas', 'Allah SWT'], answerIndex: 3, explanation: 'Sedekah dilakukan dengan hati ikhlas semata-mata karena Allah SWT.' },
+        { id: 'kmh_6', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Berikut ini yang termasuk contoh sedekah yang mudah dilakukan meskipun tanpa uang adalah ...', options: ['Marah kepada teman', 'Mengejek kekurangan orang lain', 'Tersenyum kepada teman dan menolong yang kesulitan', 'Berkata kasar di kelas'], answerIndex: 2, explanation: 'Sedekah tidak harus berupa uang; tersenyum, berkata baik, dan menolong teman termasuk sedekah.' },
+        { id: 'kmh_7', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Dalam cerita berjudul "Kotak Infaq di Sekolah", tokoh yang berinfaq dengan membagi sebagian rotinya kepada Fatimah dan memasukkan koin ke kotak infaq adalah ...', options: ['Aisyah', 'Hana', 'Darwis', 'Ikal'], answerIndex: 2, explanation: 'Darwis membagi rotinya kepada Fatimah yang tidak punya bekal dan memasukkan koin ke kotak infaq kelas.' },
+        { id: 'kmh_8', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Siapakah yang boleh melakukan sedekah?', options: ['Orang kaya saja', 'Orang dewasa saja', 'Semua orang, kapan saja dan di mana saja', 'Orang tua murid saja'], answerIndex: 2, explanation: 'Sedekah bisa dilakukan oleh siapa saja (termasuk anak-anak), kapan saja, dan di mana saja.' },
+        { id: 'kmh_9', type: 'pg', bab: 'Zakat, Infaq & Sedekah', question: 'Rasulullah SAW bersabda (HR. Muslim): "Setiap kebaikan yang dilakukan dengan niat baik adalah ..."', options: ['Hadiah', 'Permainan', 'Sedekah', 'Kewajiban'], answerIndex: 2, explanation: 'HR. Muslim: "Setiap kebaikan adalah sedekah."' },
+        { id: 'kmh_10', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Ada berapa jumlah Organisasi Otonom (Ortom) Muhammadiyah yang dipelajari di kelas 3?', options: ['5 ortom', '6 ortom', '7 ortom', '9 ortom'], answerIndex: 2, explanation: 'Ada 7 Ortom Muhammadiyah: Aisyiyah, IPM, HW, Tapak Suci, Nasyiatul Aisyiyah (NA), Pemuda Muhammadiyah, dan IMM.' },
+        { id: 'kmh_11', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Singkatan dari IPM adalah ...', options: ['Ikatan Pemuda Muhammadiyah', 'Ikatan Pelajar Muhammadiyah', 'Ikatan Pendidikan Muhammadiyah', 'Ikatan Pemudi Muhammadiyah'], answerIndex: 1, explanation: 'IPM adalah Ikatan Pelajar Muhammadiyah, organisasi untuk para pelajar Muhammadiyah.' },
+        { id: 'kmh_12', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Organisasi otonom Muhammadiyah yang bergerak dalam bidang gerakan kepanduan (seperti baris-berbaris dan berkemah) adalah ...', options: ['Tapak Suci', 'IPM', 'HW (Hizbul Wathan)', 'Aisyiyah'], answerIndex: 2, explanation: 'HW (Hizbul Wathan) adalah gerakan kepanduan Muhammadiyah yang mengajarkan kemandirian, kedisiplinan, dan cinta alam.' },
+        { id: 'kmh_13', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Perguruan seni bela diri pencak silat Muhammadiyah yang mengajarkan kekuatan, kesehatan, dan akhlak mulia adalah ...', options: ['Tapak Suci', 'Hizbul Wathan', 'Nasyiatul Aisyiyah', 'IMM'], answerIndex: 0, explanation: 'Tapak Suci adalah perguruan seni bela diri pencak silat Muhammadiyah.' },
+        { id: 'kmh_14', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Nasyiatul Aisyiyah (NA) merupakan organisasi otonom Muhammadiyah yang berperan dalam pemberdayaan ...', options: ['Ibu-ibu senior', 'Perempuan muda', 'Anak-anak TK', 'Mahasiswa laki-laki'], answerIndex: 1, explanation: 'Nasyiatul Aisyiyah (NA) adalah organisasi bagi perempuan muda Muhammadiyah.' },
+        { id: 'kmh_15', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Organisasi otonom Muhammadiyah yang anggotanya terdiri dari para mahasiswa adalah ...', options: ['IPM', 'IMM (Ikatan Mahasiswa Muhammadiyah)', 'HW', 'Pemuda Muhammadiyah'], answerIndex: 1, explanation: 'IMM (Ikatan Mahasiswa Muhammadiyah) adalah organisasi untuk mahasiswa Muhammadiyah.' },
+        { id: 'kmh_16', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Berikut ini yang BUKAN merupakan manfaat mengikuti Ortom Muhammadiyah adalah ...', options: ['Rajin belajar dan berprestasi', 'Malas belajar dan suka menyontek', 'Disiplin, berani, dan suka menolong', 'Pandai bekerja sama (gotong royong)'], answerIndex: 1, explanation: 'Ortom mengajak kita rajin belajar, disiplin, berani, suka menolong, dan pandai bekerja sama.' },
+        { id: 'kmh_17', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Organisasi perempuan Muhammadiyah yang bergerak dalam bidang pendidikan anak, kesehatan, dan kegiatan sosial masyarakat adalah ...', options: ['Aisyiyah', 'Tapak Suci', 'Pemuda Muhammadiyah', 'Hizbul Wathan'], answerIndex: 0, explanation: 'Aisyiyah adalah organisasi perempuan Muhammadiyah.' },
+        { id: 'kmh_18', type: 'pg', bab: '7 Ortom Muhammadiyah', question: 'Ketika mengikuti kegiatan ortom bersama teman-teman di sekolah, sikap kita harus ...', options: ['Memaksakan kehendak sendiri', 'Menghormati teman dan menaati aturan', 'Mengejek teman yang berbeda pendapat', 'Melanggar aturan kegiatan'], answerIndex: 1, explanation: 'Dalam kegiatan ortom kita belajar bekerja sama, saling menghargai pendapat, dan menghormati teman.' },
+        // Isian Kemuhammadiyahan
+        { id: 'kmh_19', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Kegiatan infaq dan sedekah siswa yang biasa dilakukan setiap hari Jumat di sekolah Muhammadiyah disingkat ...', displayAnswer: 'GISWA', acceptedAnswers: ['giswa', 'gerakan infaq dan sedekah siswa'], hint: 'Singkatan 5 huruf (G _ _ _ _).', explanation: 'GISWA adalah singkatan dari Gerakan Infaq dan Sedekah Siswa.' },
+        { id: 'kmh_20', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Mengeluarkan sebagian harta untuk kebaikan karena Allah SWT (seperti untuk membangun masjid atau korban bencana) disebut ...', displayAnswer: 'Infaq', acceptedAnswers: ['infaq', 'infak'], hint: 'Huruf depannya I (I _ _ _ _).', explanation: 'Infaq adalah mengeluarkan sebagian harta untuk kebaikan karena Allah SWT.' },
+        { id: 'kmh_21', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Lembaga Amil Zakat, Infaq, dan Sedekah Muhammadiyah disingkat menjadi ...', displayAnswer: 'LAZISMU', acceptedAnswers: ['lazismu'], hint: 'L _ _ _ _ _ _.', explanation: 'LAZISMU mengurusi penghimpunan, pengelolaan, dan penyaluran dana zakat, infaq, serta sedekah.' },
+        { id: 'kmh_22', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Dalam cerita "Kotak Infaq di Sekolah", teman Darwis yang bersedih karena tidak membawa bekal dan diberi roti oleh Darwis bernama ...', displayAnswer: 'Fatimah', acceptedAnswers: ['fatimah'], hint: 'Huruf depannya F (F _ _ _ _ _ _).', explanation: 'Darwis melihat temannya, Fatimah, sedih karena tidak punya bekal lalu membagi sebagian rotinya.' },
+        { id: 'kmh_23', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Sedekah harus dilakukan dengan hati yang ... semata-mata mengharap ridho Allah SWT.', displayAnswer: 'Ikhlas', acceptedAnswers: ['ikhlas', 'tulus', 'bahagia', 'senang'], hint: 'Tidak mengharapkan pujian atau balasan manusia (I _ _ _ _ _).', explanation: 'Sedekah dan infaq dilakukan dengan hati yang ikhlas karena Allah SWT.' },
+        { id: 'kmh_24', type: 'isian', bab: 'Zakat, Infaq & Sedekah', question: 'Kaum Nabi Syu’aib a.s. yang suka berbuat curang dengan mengurangi timbangan barang dagangan adalah kaum ...', displayAnswer: 'Madyan', acceptedAnswers: ['madyan', 'kaum madyan'], hint: 'Huruf depannya M (M _ _ _ _ _).', explanation: 'Kaum Madyan suka berbuat curang mengurangi timbangan, berlawanan dengan ajaran berbagi.' },
+        { id: 'kmh_25', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Kepanjangan dari "Ortom" di lingkungan Muhammadiyah adalah Organisasi ...', displayAnswer: 'Otonom', acceptedAnswers: ['otonom', 'organisasi otonom'], hint: 'O _ _ _ _ _.', explanation: 'Ortom adalah singkatan dari Organisasi Otonom.' },
+        { id: 'kmh_26', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Kepanjangan dari ortom kepanduan Muhammadiyah "HW" adalah ...', displayAnswer: 'Hizbul Wathan', acceptedAnswers: ['hizbul wathan', 'hizbul watan', 'hisbul wathan'], hint: 'Dua kata: H _ _ _ _ _  W _ _ _ _ _.', explanation: 'HW adalah singkatan dari Hizbul Wathan.' },
+        { id: 'kmh_27', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Perguruan seni bela diri pencak silat di Muhammadiyah adalah ...', displayAnswer: 'Tapak Suci', acceptedAnswers: ['tapak suci'], hint: 'Dua kata: T _ _ _ _  S _ _ _.', explanation: 'Tapak Suci adalah perguruan seni bela diri pencak silat Muhammadiyah.' },
+        { id: 'kmh_28', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Singkatan dari Ikatan Mahasiswa Muhammadiyah adalah ...', displayAnswer: 'IMM', acceptedAnswers: ['imm'], hint: '3 huruf kapital.', explanation: 'IMM = Ikatan Mahasiswa Muhammadiyah.' },
+        { id: 'kmh_29', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Singkatan dari organisasi bagi perempuan muda Muhammadiyah Nasyiatul Aisyiyah adalah ...', displayAnswer: 'NA', acceptedAnswers: ['na'], hint: '2 huruf kapital.', explanation: 'Nasyiatul Aisyiyah biasa disingkat NA.' },
+        { id: 'kmh_30', type: 'isian', bab: '7 Ortom Muhammadiyah', question: 'Dalam pohon besar Muhammadiyah, ortom-ortom diibaratkan sebagai ... pohon yang tumbuh memberi manfaat bagi banyak orang.', displayAnswer: 'Cabang (cabang-cabangnya)', acceptedAnswers: ['cabang', 'cabang cabangnya', 'ranting'], hint: 'Bagian pohon yang tumbuh dari batang utama (C _ _ _ _ _).', explanation: 'Muhammadiyah diibaratkan sebuah pohon besar, dan ortom adalah cabang-cabangnya.' }
       ]
     };
 
@@ -1116,6 +1292,10 @@
         else if (prefix === 'pp') subjectId = 'pancasila';
         else if (prefix === 'is') subjectId = 'ibadah';
         else if (prefix === 'bi') subjectId = 'bindo';
+        else if (prefix === 'bj') subjectId = 'basa_jawa';
+        else if (prefix === 'btq') subjectId = 'btq';
+        else if (prefix === 'mtk') subjectId = 'matematika';
+        else if (prefix === 'kmh') subjectId = 'kemuhammadiyahan';
       }
       return {
         ...w,
@@ -1250,6 +1430,7 @@
     function normalizeText(str) {
       return String(str || '')
         .toLowerCase()
+        .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
         .replace(/[.,'"’`\-!?()]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1265,7 +1446,10 @@
 
     function isAnswerCorrect(question, userAnswer) {
       if (question.type === 'pg') return userAnswer === question.answerIndex;
-      const norm = normalizeText(userAnswer);
+      const trimmed = String(userAnswer || '').trim();
+      if (!trimmed) return false;
+      if (question.acceptedAnswers.includes(trimmed)) return true;
+      const norm = normalizeText(trimmed);
       if (!norm) return false;
       const stripped = stripHonorifics(norm);
       return question.acceptedAnswers.some(acc => {
